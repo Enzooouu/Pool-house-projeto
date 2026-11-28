@@ -1,7 +1,7 @@
 """Recorta a logo da Pool House do print enviado e remove o fundo escuro.
 
 Uso: python3 tools/logo/extract.py
-Gera site/img/logo-pool-house-{160,320,560}.webp (com transparência) e um PNG de referência.
+Gera site/img/logo-pool-house-{320,560,1000}.webp (com transparência) e um PNG de referência.
 Troque pelo arquivo vetorial original da logo quando o cliente enviar.
 """
 from pathlib import Path
@@ -23,7 +23,7 @@ rgba = np.dstack([col, alpha * 255]).astype(np.uint8)
 logo = Image.fromarray(rgba, "RGBA")
 logo = logo.crop(logo.getbbox())
 logo.save(HERE / "logo-pool-house.png")
-for w in (160, 320, 560):
+for w in (320, 560, 1000):
     h = round(logo.height * w / logo.width)
     logo.resize((w, h), Image.LANCZOS).save(OUT / f"logo-pool-house-{w}.webp", "WEBP", quality=80, alpha_quality=70, method=6)
     print(w, h, (OUT / f"logo-pool-house-{w}.webp").stat().st_size // 1024, "KB")

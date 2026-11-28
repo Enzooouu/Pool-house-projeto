@@ -11,9 +11,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # nome -> larguras finais
 SIZES = {
-    "hero-noite": [1440, 2400],
-    "hero-noite-m": [800, 1200],
-    "piscina-8": [480],
+    "hero-dia": [900, 1400],
+    "hero-dia-m": [800, 1200],
     "servico-spa": [700, 1200],
     "servico-automacao": [700, 1200],
     "servico-manutencao": [700, 1200],

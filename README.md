@@ -26,8 +26,8 @@ Para trocar, mantenha os nomes dos arquivos em `site/img/` (cada imagem tem dois
 
 | Onde aparece | Arquivos | Proporção |
 | --- | --- | --- |
-| Topo (desktop) | `hero-noite-1440.webp`, `hero-noite-2400.webp` | 12:5 (corte central) |
-| Topo (celular) | `hero-noite-m-800.webp`, `hero-noite-m-1200.webp` | 4:3 |
+| Topo (computador) | `hero-dia-900.webp`, `hero-dia-1400.webp` | 4:5 (vertical) |
+| Topo (celular) | `hero-dia-m-800.webp`, `hero-dia-m-1200.webp` | 4:3 |
 | Serviço: Piscinas e SPA | `servico-spa-700.webp`, `servico-spa-1200.webp` | 4:3 |
 | Serviço: Automação | `servico-automacao-700.webp`, `servico-automacao-1200.webp` | 4:3 |
 | Serviço: Manutenção | `servico-manutencao-700.webp`, `servico-manutencao-1200.webp` | 4:3 |
@@ -46,9 +46,18 @@ python3 -c "from PIL import Image; im=Image.open('foto.jpg'); im.thumbnail((1200
 
 - Trocar as fotos ilustrativas pelas fotos das obras.
 - Substituir os três trechos de avaliação por frases literais das avaliações do Google.
-- Pedir ao cliente o arquivo vetorial da logo (a atual foi recortada de um print).
+- Pedir ao cliente o arquivo vetorial da logo (a atual foi recortada de um print e aparece no topo, no rodapé e na imagem de compartilhamento).
 - Trocar o domínio `poolhouse-previa.netlify.app` em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`
   quando houver domínio próprio.
+
+## Prévia em arquivo único
+
+`relatorios/previa-pool-house.html` tem tudo embutido e abre direto no celular ou no computador, sem servidor.
+Para gerar de novo depois de mexer no site:
+
+```bash
+python3 tools/build_preview.py
+```
 
 ## Regerar as imagens
 
