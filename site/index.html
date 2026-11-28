@@ -7,7 +7,7 @@
 <meta name="description" content="Pool House em Uberaba-MG: piscinas e SPA de alto padrão, automação de piscinas, manutenção e assistência técnica. Nota 5,0 no Google. Peça orçamento no WhatsApp.">
 <link rel="canonical" href="https://poolhouse-previa.netlify.app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0D2A31">
+<meta name="theme-color" content="#0D2238">
 <meta name="geo.region" content="BR-MG">
 <meta name="geo.placename" content="Uberaba">
 
@@ -47,7 +47,7 @@
       "description": "Loja e empresa de serviços para piscinas em Uberaba-MG: piscinas e SPA, automação de piscinas, manutenção e assistência técnica.",
       "url": "https://poolhouse-previa.netlify.app/",
       "image": "https://poolhouse-previa.netlify.app/og.jpg",
-      "logo": "https://poolhouse-previa.netlify.app/apple-touch-icon.png",
+      "logo": "https://poolhouse-previa.netlify.app/img/logo-pool-house-560.webp",
       "telephone": "+55 34 99181-0005",
       "address": {
         "@type": "PostalAddress",
@@ -160,21 +160,22 @@
 }
 
 :root {
-  /* cor: água à noite, água clara, pedra da borda */
-  --bg: #0D2A31;
-  --surface: #12353E;
-  --surface-2: #174450;
-  --ink: #ECF5F3;
-  --muted: #A6C3C5;
-  --accent: #5BE3D4;
-  --accent-hover: #8AEDE3;
-  --accent-ink: #04232A;
-  --field: #E4EEEC;
-  --field-2: #D5E3E1;
-  --field-ink: #0D2A31;
-  --field-muted: #3B5A60;
-  --stone: #D9CEBD;
-  --stone-2: #CBBFAB;
+  /* cor da marca: marinho, azul da piscina, prata das letras */
+  --bg: #0D2238;
+  --surface: #132C46;
+  --surface-2: #1A3858;
+  --ink: #EEF2F7;
+  --muted: #A9BBCD;
+  --accent: #5EC4F6;
+  --accent-hover: #8AD6FA;
+  --accent-ink: #04172A;
+  --blue: #2C66B0;
+  --field: #E8EDF3;
+  --field-2: #D9E1EB;
+  --field-ink: #0D2238;
+  --field-muted: #3F5268;
+  --silver: #CDD4DE;
+  --silver-2: #E1E6EC;
 
   --font: "Bricolage", "Bricolage Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -255,7 +256,7 @@ address { font-style: normal; }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { background: var(--accent-hover); }
 .btn--ink { background: var(--field-ink); color: var(--ink); }
-.btn--ink:hover { background: #1B4E5B; }
+.btn--ink:hover { background: #1D3D60; }
 .btn--light { background: var(--ink); color: var(--field-ink); }
 .btn--light:hover { background: #fff; }
 .btn--small { --h: 44px; padding: 0 20px; font-size: 1rem; }
@@ -267,7 +268,8 @@ address { font-style: normal; }
   height: var(--bar-h);
   padding-inline: var(--gutter);
 }
-.bar__brand { font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.02em; text-decoration: none; padding: 10px 0; }
+.bar__brand { display: block; padding: 6px 0; border-radius: 8px; }
+.bar__brand img { width: 78px; height: auto; }
 .bar__nav { display: none; }
 .bar__nav a, .menu__panel a {
   text-decoration: none; color: var(--muted); font-size: .9375rem;
@@ -319,23 +321,22 @@ address { font-style: normal; }
   margin-left: -0.04em;
 }
 .mon__word { display: block; white-space: nowrap; }
-.o {
+/* os dois "o" viram a piscina em 8 da logo */
+.oo {
   display: inline-block;
-  position: relative;
-  width: .555em; height: .555em;
-  margin: 0 .012em 0 .018em;
-  border-radius: 50%;
-  overflow: hidden;
-  vertical-align: -0.012em;
-  background: #8fd9df;
-  isolation: isolate;
+  width: 1.16em; height: .58em;
+  margin: 0 .01em 0 .02em;
+  vertical-align: -0.02em;
+  overflow: visible;
 }
-.o img {
-  width: 100%; height: 100%; object-fit: cover;
-  animation: swirl 70s linear infinite;
+.oo__water {
+  transform-box: view-box;
+  transform-origin: 60px 30px;
+  animation: swirl 80s linear infinite;
 }
-.o--b img { animation-duration: 90s; animation-direction: reverse; }
-@keyframes swirl { from { transform: rotate(0deg) scale(1.08); } 50% { transform: rotate(180deg) scale(1.18); } to { transform: rotate(360deg) scale(1.08); } }
+.oo__rim { fill: none; stroke: #1B2C5A; stroke-width: 3.2; }
+.oo__ticks { fill: none; stroke: #E8EDF3; stroke-width: 1.1; stroke-dasharray: .7 5.3; }
+@keyframes swirl { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(1); } }
 
 .hero__row {
   display: grid; gap: 20px;
@@ -377,7 +378,7 @@ address { font-style: normal; }
 }
 .sheet--1 { --i: 0; background: var(--field); }
 .sheet--2 { --i: 1; background: var(--surface-2); color: var(--ink); }
-.sheet--3 { --i: 2; background: var(--stone); }
+.sheet--3 { --i: 2; background: var(--blue); color: var(--ink); }
 .sheet__name {
   display: flex; align-items: center;
   padding-inline: 12px;
@@ -390,7 +391,7 @@ address { font-style: normal; }
 .sheet__body { padding: 24px 12px 12px; display: grid; gap: 22px; align-content: start; }
 .sheet__body p { font-size: 1.0625rem; line-height: 1.5; max-width: 40ch; }
 .sheet__body .btn { justify-self: start; }
-.sheet--2 .sheet__body p { color: var(--ink); }
+.sheet--2 .sheet__body p, .sheet--3 .sheet__body p { color: var(--ink); }
 
 /* ---------- avaliações ---------- */
 .proof {
@@ -409,7 +410,7 @@ address { font-style: normal; }
   line-height: 1.22; letter-spacing: -0.022em; font-weight: 500;
   max-width: 30ch; text-wrap: pretty;
 }
-.proof__sentence .w { color: #6E8A8F; transition: color .4s var(--ease); }
+.proof__sentence .w { color: #6A7D93; transition: color .4s var(--ease); }
 .proof__sentence .w.lit { color: var(--field-ink); }
 .quotes { display: grid; gap: 14px; }
 .quote-card {
@@ -443,7 +444,7 @@ address { font-style: normal; }
 .quote { padding: var(--section) var(--gutter) 0; }
 .quote__card {
   --btn-h: 60px;
-  background: var(--stone); color: var(--field-ink);
+  background: var(--silver); color: var(--field-ink);
   border-radius: calc(var(--btn-h) / 2 + var(--pad));
   padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) var(--pad);
   display: grid; gap: 28px;
@@ -457,13 +458,13 @@ address { font-style: normal; }
 .pick select {
   appearance: none; -webkit-appearance: none;
   font: inherit; letter-spacing: inherit; color: var(--field-ink);
-  background: #EFE7DA;
+  background: var(--silver-2);
   border: 0; border-radius: 999px;
   padding: .02em 1.35em .06em .55em;
   line-height: 1.25; cursor: pointer; max-width: 100%;
   transition: background-color .2s var(--ease);
 }
-.pick select:hover { background: #F6F0E6; }
+.pick select:hover { background: #F1F4F7; }
 .pick::after {
   content: ""; position: absolute; right: .55em; top: 50%;
   width: .32em; height: .32em; margin-top: -.24em;
@@ -483,7 +484,7 @@ address { font-style: normal; }
 .faq__list { display: grid; gap: 56px; }
 .faq__row { display: grid; gap: 12px; }
 .faq__head, .faq__q { font-size: clamp(1.5rem, 1.05rem + 1.6vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
-.faq__head { color: #5F7C81; font-weight: 600; }
+.faq__head { color: #5B6F86; font-weight: 600; }
 .faq__a { font-size: 1.0625rem; line-height: 1.55; max-width: 42ch; text-wrap: pretty; }
 .faq__a a { font-weight: 600; text-underline-offset: 3px; }
 
@@ -547,7 +548,6 @@ a.row:hover { background: var(--surface-2); }
   margin-left: -0.04em;
 }
 .foot__mark span.w { display: block; white-space: nowrap; }
-.foot__mark .o { background: var(--field-ink); }
 .foot__legal { font-size: var(--step-small); color: var(--field-muted); margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 /* ---------- WhatsApp flutuante ---------- */
@@ -577,7 +577,8 @@ a.row:hover { background: var(--surface-2); }
 
 /* ---------- tablet ---------- */
 @media (min-width: 768px) {
-  :root { --bar-h: 76px; }
+  :root { --bar-h: 88px; }
+  .bar__brand img { width: 92px; }
   .bar__nav { display: flex; gap: clamp(16px, 2vw, 32px); }
   .bar__cta { display: inline-flex; }
   .menu { display: none; }
@@ -657,7 +658,7 @@ a.row:hover { background: var(--surface-2); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .rv { opacity: 1; transform: none; }
-  .o img { animation: none; }
+  .oo__water { animation: none; }
 }
 </style>
 </head>
@@ -665,7 +666,7 @@ a.row:hover { background: var(--surface-2); }
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="bar">
-  <a class="bar__brand" href="#topo">Pool House</a>
+  <a class="bar__brand" href="#topo"><img src="/img/logo-pool-house-280.webp" srcset="/img/logo-pool-house-280.webp 280w, /img/logo-pool-house-560.webp 560w" sizes="(min-width: 768px) 92px, 78px" width="280" height="180" alt="Pool House"></a>
   <nav class="bar__nav" aria-label="Seções">
     <a href="#servicos">Serviços</a>
     <a href="#avaliacoes">Avaliações</a>
@@ -691,7 +692,7 @@ a.row:hover { background: var(--surface-2); }
   <section class="hero" id="topo" aria-labelledby="titulo">
     <h1 class="mon" id="titulo">
       <span class="vh">Pool House: piscinas e SPA de alto padrão em Uberaba</span>
-      <span class="mon__word" aria-hidden="true">P<span class="o o--a"><img src="/img/disco-a-400.webp" alt="" width="400" height="400" fetchpriority="high"></span><span class="o o--b"><img src="/img/disco-b-400.webp" alt="" width="400" height="400" fetchpriority="high"></span>l</span><span class="mon__word" aria-hidden="true">House</span>
+      <span class="mon__word" aria-hidden="true">P<svg class="oo" viewBox="0 0 120 60" focusable="false"><defs><clipPath id="oo-hero"><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></clipPath></defs><g clip-path="url(#oo-hero)"><rect width="120" height="60" fill="#3274C2"/><image class="oo__water" href="/img/piscina-8-480.webp" x="-10" y="-40" width="140" height="140" preserveAspectRatio="xMidYMid slice"/></g></svg>l</span><span class="mon__word" aria-hidden="true">House</span>
     </h1>
     <div class="hero__row">
       <p class="hero__lead">Piscinas e SPA de alto padrão em Uberaba, com automação, manutenção e assistência técnica da mesma equipe.</p>
@@ -744,7 +745,7 @@ a.row:hover { background: var(--surface-2); }
         </figure>
         <div class="sheet__body">
           <p>Manutenção e assistência técnica com pontualidade, responsabilidade e o pós-venda que nossos clientes elogiam.</p>
-          <a class="btn btn--ink" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20preciso%20de%20manuten%C3%A7%C3%A3o%20ou%20assist%C3%AAncia%20t%C3%A9cnica%20para%20a%20minha%20piscina." target="_blank" rel="noopener">Pedir manutenção</a>
+          <a class="btn btn--light" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20preciso%20de%20manuten%C3%A7%C3%A3o%20ou%20assist%C3%AAncia%20t%C3%A9cnica%20para%20a%20minha%20piscina." target="_blank" rel="noopener">Pedir manutenção</a>
         </div>
       </article>
     </div>
@@ -921,7 +922,7 @@ a.row:hover { background: var(--surface-2); }
     </div>
   </div>
   <div class="foot__end">
-    <p class="foot__mark" aria-hidden="true"><span class="w">P<span class="o"></span><span class="o"></span>l</span><span class="w">House</span></p>
+    <p class="foot__mark" aria-hidden="true"><span class="w">P<svg class="oo" viewBox="0 0 120 60" focusable="false"><defs><clipPath id="oo-foot"><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></clipPath></defs><g clip-path="url(#oo-foot)"><rect width="120" height="60" fill="#3274C2"/><image class="oo__water" href="/img/piscina-8-480.webp" x="-10" y="-40" width="140" height="140" preserveAspectRatio="xMidYMid slice"/></g><path class="oo__rim" d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/><path class="oo__ticks" d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></svg>l</span><span class="w">House</span></p>
     <p class="foot__legal"><span>© 2026 Pool House</span><span>Imagens ilustrativas</span></p>
   </div>
 </footer>

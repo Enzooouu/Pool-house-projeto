@@ -75,7 +75,7 @@ vec3 waterShade(vec3 floorCol, float depth, float light, float caus, vec3 causCo
   vec3 absorb = exp(-vec3(0.55, 0.11, 0.075) * depth);
   vec3 c = floorCol * absorb * light;
   c += caus * causCol * absorb;
-  c += vec3(0.004, 0.03, 0.04) * (1.0 - exp(-depth * 0.8)); // espalhamento
+  c += vec3(0.004, 0.022, 0.05) * (1.0 - exp(-depth * 0.8)); // espalhamento
   return c;
 }
 float glint(vec2 p, float t){
@@ -87,9 +87,9 @@ float glint(vec2 p, float t){
 
 // ---------- cenas ----------
 // tile palettes (sRGB -> linear)
-vec3 TA(){ return lin(vec3(0.42, 0.80, 0.84)); }
-vec3 TB(){ return lin(vec3(0.24, 0.66, 0.76)); }
-vec3 GROUT(){ return lin(vec3(0.80, 0.86, 0.85)); }
+vec3 TA(){ return lin(vec3(0.40, 0.70, 0.94)); }
+vec3 TB(){ return lin(vec3(0.22, 0.52, 0.86)); }
+vec3 GROUT(){ return lin(vec3(0.82, 0.87, 0.92)); }
 vec3 STONE(){ return lin(vec3(0.83, 0.78, 0.70)); }
 
 vec3 poolDay(vec2 p, float t, float copingH, float depth, vec3 ta, vec3 tb, float tile){
@@ -117,7 +117,7 @@ vec3 sceneDay(vec2 p, float t){            // 1: borda reta + pastilha clara
 }
 vec3 sceneCorner(vec2 p, float t){         // 4: canto em L, pastilha verde-água
   float cop = 26.0;
-  vec3 ta = lin(vec3(0.36, 0.74, 0.70)), tb = lin(vec3(0.20, 0.58, 0.60));
+  vec3 ta = lin(vec3(0.32, 0.62, 0.90)), tb = lin(vec3(0.18, 0.46, 0.80));
   if (p.y < cop || p.x < cop){
     vec2 q = p.y < cop && p.x >= cop ? p : vec2(p.y, p.x);
     float e = min(p.x, p.y);
@@ -140,8 +140,8 @@ vec3 sceneSteps(vec2 p, float t){          // 5: escada com faixa escura
   vec2 g = waveGrad(p, t, 0.035);
   vec2 fp = p + g * 13.0 * depth;
   float local = mod(fp.y - cop, stepH);
-  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.70, 0.88, 0.88)), lin(vec3(0.58, 0.82, 0.84)), GROUT());
-  if (k < 3.0 && local < 5.2) fl = mosaic(fp, 2.6, lin(vec3(0.07, 0.20, 0.30)), lin(vec3(0.10, 0.26, 0.36)), lin(vec3(0.5, 0.6, 0.62)));
+  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.70, 0.84, 0.96)), lin(vec3(0.58, 0.76, 0.94)), GROUT());
+  if (k < 3.0 && local < 5.2) fl = mosaic(fp, 2.6, lin(vec3(0.08, 0.14, 0.32)), lin(vec3(0.10, 0.18, 0.38)), lin(vec3(0.5, 0.6, 0.62)));
   if (k >= 3.0) fl = mosaic(fp, 2.6, TA(), TB(), GROUT());
   float riser = k < 3.0 ? smoothstep(stepH - 4.0, stepH, local) * 0.35 : 0.0;
   float shadow = mix(0.45, 1.0, smoothstep(cop, cop + 12.0, p.y));
@@ -154,7 +154,7 @@ vec3 sceneClear(vec2 p, float t){          // 6: água cristalina, raso
   vec2 g = waveGrad(p, t, 0.04);
   float depth = 0.55;
   vec2 fp = p + g * 12.0;
-  vec3 fl = mosaic(fp, 3.2, lin(vec3(0.80, 0.93, 0.93)), lin(vec3(0.66, 0.88, 0.90)), lin(vec3(0.9, 0.95, 0.94)));
+  vec3 fl = mosaic(fp, 3.2, lin(vec3(0.80, 0.90, 0.98)), lin(vec3(0.64, 0.82, 0.96)), lin(vec3(0.9, 0.94, 0.98)));
   float cs = caustic(fp / 20.0, t * 2.2);
   vec3 c = waterShade(fl, depth, 0.58, cs * 1.15, lin(vec3(1.0, 1.0, 0.96)));
   c += glint(p, t) * 1.6;
@@ -177,7 +177,7 @@ vec3 lampLight(vec2 p, vec2 L, float R){
 }
 vec3 sceneNight(vec2 p, float t, float lamps, float copH){   // 0 e 2: noite com refletores
   float W = uRes.x / uRes.y * uWorldH;
-  vec3 lampCol = lin(vec3(0.62, 0.96, 1.0));
+  vec3 lampCol = lin(vec3(0.60, 0.86, 1.0));
   vec2 L1 = lamps > 1.5 ? vec2(W * 0.3, copH + 2.0) : vec2(W * 0.5, copH + 2.0);
   vec2 L2 = vec2(W * 0.7, copH + 2.0);
   float R = uWorldH * 0.24;
@@ -192,7 +192,7 @@ vec3 sceneNight(vec2 p, float t, float lamps, float copH){   // 0 e 2: noite com
   float depth = 1.4;
   vec2 g = waveGrad(p, t, 0.03);
   vec2 fp = p + g * 15.0;
-  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.20, 0.52, 0.66)), lin(vec3(0.12, 0.42, 0.58)), lin(vec3(0.5, 0.62, 0.66)));
+  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.16, 0.40, 0.80)), lin(vec3(0.10, 0.30, 0.68)), lin(vec3(0.5, 0.58, 0.7)));
   float I = pow(lampLight(fp * vec2(1.0, 1.0), L1, R).x, 2.4);
   if (lamps > 1.5) I += pow(lampLight(fp, L2, R).x, 2.4);
   float cs = caustic(fp / 26.0, t * 2.0);
@@ -222,7 +222,7 @@ vec3 sceneSpa(vec2 p, float t){            // 3: SPA redondo com jatos
   float depth = 0.9;
   vec2 g = waveGrad(p, t, 0.06) * 1.6;
   vec2 fp = p + g * 14.0;
-  vec3 fl = mosaic(fp, 2.4, lin(vec3(0.34, 0.70, 0.80)), lin(vec3(0.20, 0.55, 0.70)), GROUT());
+  vec3 fl = mosaic(fp, 2.4, lin(vec3(0.32, 0.62, 0.92)), lin(vec3(0.18, 0.46, 0.82)), GROUT());
   float cs = caustic(fp / 21.0, t * 3.0);
   float shadow = mix(0.5, 1.0, smoothstep(0.0, 12.0, Rw - r));
   vec3 c = waterShade(fl, depth, 0.6 * shadow, cs * shadow * 0.9, lin(vec3(0.96, 1.0, 0.95)));

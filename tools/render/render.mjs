@@ -14,8 +14,7 @@ mkdirSync(out, { recursive: true });
 export const jobs = [
   { name: 'hero-noite',      scene: 0, w: 2400, h: 1000, world: 150, t: 3.1, seed: 2 },
   { name: 'hero-noite-m',    scene: 0, w: 1200, h: 900,  world: 150, t: 3.1, seed: 2 },
-  { name: 'disco-a',         scene: 6, w: 640,  h: 640,  world: 60,  t: 1.7, seed: 4 },
-  { name: 'disco-b',         scene: 6, w: 640,  h: 640,  world: 60,  t: 5.2, seed: 9 },
+  { name: 'piscina-8',       scene: 8, w: 720,  h: 720,  world: 95,  t: 1.7, seed: 4 },
   { name: 'servico-spa',     scene: 3, w: 1400, h: 1050, world: 260, t: 2.4, seed: 3 },
   { name: 'servico-automacao', scene: 2, w: 1400, h: 1050, world: 170, t: 4.0, seed: 6 },
   { name: 'servico-manutencao', scene: 6, w: 1400, h: 1050, world: 110, t: 0.8, seed: 12 },
