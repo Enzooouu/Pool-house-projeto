@@ -329,20 +329,27 @@ address { font-style: normal; }
 .mon__word { display: block; white-space: nowrap; }
 /* os dois "o" viram a piscina em 8 da logo */
 .oo {
-  display: inline-block;
+  display: inline-block; position: relative;
   width: 1.16em; height: .58em;
   margin: 0 .01em 0 .02em;
   vertical-align: -0.02em;
-  overflow: visible;
+}
+.oo__pool {
+  position: absolute; inset: 0; overflow: hidden;
+  background: #3274C2;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .oo__water {
-  transform-box: view-box;
-  transform-origin: 60px 30px;
+  position: absolute; left: 50%; top: 50%;
+  width: 1.24em; height: 1.24em; max-width: none;
+  transform: translate(-50%, -50%);
   animation: swirl 80s linear infinite;
 }
-.oo__rim { fill: none; stroke: #1B2C5A; stroke-width: 3.2; }
-.oo__ticks { fill: none; stroke: #E8EDF3; stroke-width: 1.1; stroke-dasharray: .7 5.3; }
-@keyframes swirl { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(1); } }
+.oo__rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.oo__rim path:first-child { fill: none; stroke: #1B2C5A; stroke-width: 3.2; }
+.oo__rim path:last-child { fill: none; stroke: #E8EDF3; stroke-width: 1.1; stroke-dasharray: .7 5.3; }
+@keyframes swirl { from { transform: translate(-50%, -50%) rotate(0deg) scale(1); } 50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.08); } to { transform: translate(-50%, -50%) rotate(360deg) scale(1); } }
 
 .hero__row {
   display: grid; gap: 20px;
@@ -693,7 +700,7 @@ a.row:hover { background: var(--surface-2); }
   <section class="hero" id="topo" aria-labelledby="titulo">
     <h1 class="mon" id="titulo">
       <span class="vh">Pool House: piscinas e SPA em Uberaba</span>
-      <span class="mon__word" aria-hidden="true">P<svg class="oo" viewBox="0 0 120 60" focusable="false"><defs><clipPath id="oo-hero"><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></clipPath></defs><g clip-path="url(#oo-hero)"><rect width="120" height="60" fill="#3274C2"/><image class="oo__water" href="/img/piscina-8-480.webp" x="-10" y="-40" width="140" height="140" preserveAspectRatio="xMidYMid slice"/></g></svg>l</span><span class="mon__word" aria-hidden="true">House</span>
+      <span class="mon__word" aria-hidden="true">P<span class="oo"><span class="oo__pool"><img class="oo__water" src="/img/piscina-8-480.webp" alt="" width="480" height="480" fetchpriority="high"></span></span>l</span><span class="mon__word" aria-hidden="true">House</span>
     </h1>
     <div class="hero__row">
       <p class="hero__lead">Piscinas e SPA de alto padrão em Uberaba, com automação, manutenção e assistência técnica da mesma equipe.</p>
@@ -924,7 +931,7 @@ a.row:hover { background: var(--surface-2); }
     </div>
   </div>
   <div class="foot__end">
-    <p class="foot__mark" aria-hidden="true"><span class="w">P<svg class="oo" viewBox="0 0 120 60" focusable="false"><defs><clipPath id="oo-foot"><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></clipPath></defs><g clip-path="url(#oo-foot)"><rect width="120" height="60" fill="#3274C2"/><image class="oo__water" href="/img/piscina-8-480.webp" x="-10" y="-40" width="140" height="140" preserveAspectRatio="xMidYMid slice"/></g><path class="oo__rim" d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/><path class="oo__ticks" d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></svg>l</span><span class="w">House</span></p>
+    <p class="foot__mark" aria-hidden="true"><span class="w">P<span class="oo"><span class="oo__pool"><img class="oo__water" src="/img/piscina-8-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span><svg class="oo__rim" viewBox="0 0 120 60" preserveAspectRatio="none" focusable="false"><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/><path d="M47.6 8.8A29 29 0 1 0 47.6 53.2C55.3 46.8 69.2 39.8 76.9 46.2A25 25 0 1 0 76.9 7.85C69.2 14.3 55.3 15.2 47.6 8.8Z"/></svg></span>l</span><span class="w">House</span></p>
     <p class="foot__legal"><span>© 2026 Pool House</span><span>Imagens ilustrativas</span></p>
   </div>
 </footer>
