@@ -1,0 +1,9 @@
+node_modules/
+tools/render/out/
+.taste-skill/inspect/
+.taste-skill/before/
+.taste-skill/after/
+.lighthouse/
+.netlify/
+*.log
+.DS_Store

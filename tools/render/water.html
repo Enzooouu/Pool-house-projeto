@@ -1,0 +1,283 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>water render</title></head>
+<body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;
+uniform float uScene;
+uniform float uTime;
+uniform float uSeed;
+uniform float uWorldH; // altura do quadro em cm
+
+vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21) + uSeed * 0.137); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+vec2 hash2(vec2 p){ float n = hash(p); return vec2(n, hash(p + n + 17.0)); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; } return v; }
+
+// rede de cáusticas: distância até a borda das células de Worley (F2 - F1)
+float cellEdge(vec2 p, float t){
+  vec2 ip = floor(p), fp = fract(p);
+  float f1 = 9.0, f2 = 9.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
+    vec2 g = vec2(float(i), float(j));
+    vec2 o = hash2(ip + g);
+    o = 0.5 + 0.42 * sin(t + 6.2831 * o);
+    vec2 r = g + o - fp;
+    float d = dot(r, r);
+    if (d < f1){ f2 = f1; f1 = d; } else if (d < f2){ f2 = d; }
+  }
+  return sqrt(f2) - sqrt(f1);
+}
+float caustic(vec2 p, float t){
+  vec2 w = vec2(fbm(p * 0.35 + t * 0.05), fbm(p * 0.35 + vec2(5.2, 1.3) - t * 0.04));
+  p += (w - 0.5) * 1.7;
+  float e1 = cellEdge(p, t);
+  float e2 = cellEdge(p * 1.55 + vec2(3.1, 7.7), t * 1.3 + 1.0);
+  float c1 = pow(1.0 - smoothstep(0.0, 0.30, e1), 2.4);
+  float c2 = pow(1.0 - smoothstep(0.0, 0.26, e2), 2.6);
+  return c1 * 0.8 + c2 * 0.45;
+}
+vec2 waveGrad(vec2 p, float t, float s){
+  float e = 0.8;
+  vec2 o = vec2(t * 0.6, -t * 0.4);
+  float h  = fbm(p * s + o);
+  float hx = fbm((p + vec2(e, 0.0)) * s + o);
+  float hy = fbm((p + vec2(0.0, e)) * s + o);
+  return vec2(hx - h, hy - h) / e;
+}
+vec3 mosaic(vec2 p, float size, vec3 a, vec3 b, vec3 grout){
+  vec2 q = p / size; vec2 id = floor(q); vec2 f = fract(q);
+  float g = 0.085;
+  float m = smoothstep(0.0, g, f.x) * smoothstep(0.0, g, f.y) * smoothstep(1.0, 1.0 - g * 0.6, f.x) * smoothstep(1.0, 1.0 - g * 0.6, f.y);
+  vec3 tc = mix(a, b, hash(id));
+  tc *= 0.88 + 0.22 * hash(id * 1.7 + 2.0);
+  tc *= 0.96 + 0.08 * (1.0 - length(f - 0.35));
+  return mix(grout, tc, m);
+}
+vec3 stone(vec2 p, vec3 base){
+  float n = fbm(p * 0.22);
+  float s = fbm(p * 1.9 + 4.0);
+  vec3 c = base * (0.86 + 0.24 * n) * (0.94 + 0.1 * s);
+  float sp = step(0.86, hash(floor(p * 2.3))) * 0.08;
+  c *= 1.0 - sp;
+  float d = abs(fract(p.x / 60.0 + 0.5) - 0.5) * 60.0;
+  c *= mix(0.62, 1.0, smoothstep(0.12, 0.5, d));
+  return c;
+}
+vec3 waterShade(vec3 floorCol, float depth, float light, float caus, vec3 causCol){
+  vec3 absorb = exp(-vec3(0.55, 0.11, 0.075) * depth);
+  vec3 c = floorCol * absorb * light;
+  c += caus * causCol * absorb;
+  c += vec3(0.004, 0.03, 0.04) * (1.0 - exp(-depth * 0.8)); // espalhamento
+  return c;
+}
+float glint(vec2 p, float t){
+  vec2 g = waveGrad(p * 2.6, t * 2.0, 0.2) * 7.0;
+  vec3 n = normalize(vec3(-g, 1.0));
+  vec3 h = normalize(vec3(0.35, -0.45, 1.0));
+  return pow(max(dot(n, h), 0.0), 900.0);
+}
+
+// ---------- cenas ----------
+// tile palettes (sRGB -> linear)
+vec3 TA(){ return lin(vec3(0.42, 0.80, 0.84)); }
+vec3 TB(){ return lin(vec3(0.24, 0.66, 0.76)); }
+vec3 GROUT(){ return lin(vec3(0.80, 0.86, 0.85)); }
+vec3 STONE(){ return lin(vec3(0.83, 0.78, 0.70)); }
+
+vec3 poolDay(vec2 p, float t, float copingH, float depth, vec3 ta, vec3 tb, float tile){
+  vec2 g = waveGrad(p, t, 0.035);
+  vec2 fp = p + g * 13.0 * depth;
+  vec3 fl = mosaic(fp, tile, ta, tb, GROUT());
+  float cs = caustic(fp / 24.0, t * 2.2);
+  float shadow = mix(0.42, 1.0, smoothstep(copingH, copingH + 14.0, p.y));
+  vec3 c = waterShade(fl, depth, 0.62 * shadow, cs * shadow * 0.85, lin(vec3(0.96, 1.0, 0.95)));
+  c += glint(p, t) * 1.4;
+  return c;
+}
+vec3 copingEdge(vec2 p, float edgeY, vec3 base, float lightK){
+  vec3 c = stone(p, base) * lightK;
+  float nose = smoothstep(edgeY - 4.0, edgeY - 1.5, p.y) * (1.0 - smoothstep(edgeY - 1.2, edgeY, p.y));
+  c += nose * 0.12 * lightK;
+  c *= mix(1.0, 0.55, smoothstep(edgeY - 0.9, edgeY, p.y));
+  return c;
+}
+
+vec3 sceneDay(vec2 p, float t){            // 1: borda reta + pastilha clara
+  float cop = 30.0;
+  if (p.y < cop) return copingEdge(p, cop, STONE(), 1.0);
+  return poolDay(p, t, cop, 1.2 + p.y * 0.002, TA(), TB(), 2.6);
+}
+vec3 sceneCorner(vec2 p, float t){         // 4: canto em L, pastilha verde-água
+  float cop = 26.0;
+  vec3 ta = lin(vec3(0.36, 0.74, 0.70)), tb = lin(vec3(0.20, 0.58, 0.60));
+  if (p.y < cop || p.x < cop){
+    vec2 q = p.y < cop && p.x >= cop ? p : vec2(p.y, p.x);
+    float e = min(p.x, p.y);
+    vec3 c = stone(q, STONE());
+    float edgeD = max(p.x, p.y) < cop ? 0.0 : (cop - (p.y < cop && p.x >= cop ? p.y : p.x));
+    c *= mix(0.6, 1.0, smoothstep(0.0, 1.2, edgeD));
+    c += (1.0 - smoothstep(1.4, 3.6, edgeD)) * smoothstep(0.6, 1.4, edgeD) * 0.1;
+    return c;
+  }
+  vec3 c = poolDay(p, t, cop, 1.1, ta, tb, 2.6);
+  float sh = mix(0.5, 1.0, smoothstep(cop, cop + 14.0, p.x));
+  return c * sh;
+}
+vec3 sceneSteps(vec2 p, float t){          // 5: escada com faixa escura
+  float cop = 24.0;
+  if (p.y < cop) return copingEdge(p, cop, STONE(), 1.0);
+  float stepH = 32.0;
+  float k = floor((p.y - cop) / stepH);
+  float depth = k < 3.0 ? 0.28 + k * 0.32 : 1.35;
+  vec2 g = waveGrad(p, t, 0.035);
+  vec2 fp = p + g * 13.0 * depth;
+  float local = mod(fp.y - cop, stepH);
+  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.70, 0.88, 0.88)), lin(vec3(0.58, 0.82, 0.84)), GROUT());
+  if (k < 3.0 && local < 5.2) fl = mosaic(fp, 2.6, lin(vec3(0.07, 0.20, 0.30)), lin(vec3(0.10, 0.26, 0.36)), lin(vec3(0.5, 0.6, 0.62)));
+  if (k >= 3.0) fl = mosaic(fp, 2.6, TA(), TB(), GROUT());
+  float riser = k < 3.0 ? smoothstep(stepH - 4.0, stepH, local) * 0.35 : 0.0;
+  float shadow = mix(0.45, 1.0, smoothstep(cop, cop + 12.0, p.y));
+  float cs = caustic(fp / 22.0, t * 2.2);
+  vec3 c = waterShade(fl, depth, 0.66 * shadow * (1.0 - riser), cs * shadow, lin(vec3(0.96, 1.0, 0.95)));
+  c += glint(p, t) * 1.4;
+  return c;
+}
+vec3 sceneClear(vec2 p, float t){          // 6: água cristalina, raso
+  vec2 g = waveGrad(p, t, 0.04);
+  float depth = 0.55;
+  vec2 fp = p + g * 12.0;
+  vec3 fl = mosaic(fp, 3.2, lin(vec3(0.80, 0.93, 0.93)), lin(vec3(0.66, 0.88, 0.90)), lin(vec3(0.9, 0.95, 0.94)));
+  float cs = caustic(fp / 20.0, t * 2.2);
+  vec3 c = waterShade(fl, depth, 0.58, cs * 1.15, lin(vec3(1.0, 1.0, 0.96)));
+  c += glint(p, t) * 1.6;
+  return c;
+}
+vec3 lampLight(vec2 p, vec2 L, float R){
+  vec2 d = p - L;
+  float r2 = dot(d, d) / (R * R);
+  return vec3(1.0 / (1.0 + r2 * 1.6));
+}
+vec3 sceneNight(vec2 p, float t, float lamps, float copH){   // 0 e 2: noite com refletores
+  float W = uRes.x / uRes.y * uWorldH;
+  vec3 lampCol = lin(vec3(0.62, 0.96, 1.0));
+  vec2 L1 = lamps > 1.5 ? vec2(W * 0.3, copH + 2.0) : vec2(W * 0.5, copH + 2.0);
+  vec2 L2 = vec2(W * 0.7, copH + 2.0);
+  float R = uWorldH * 0.24;
+  if (p.y < copH){
+    vec3 c = stone(p, lin(vec3(0.30, 0.38, 0.42))) * 0.07;
+    float k = 1.0 / (1.0 + pow(length(p - L1) / (R * 0.9), 2.0));
+    if (lamps > 1.5) k += 1.0 / (1.0 + pow(length(p - L2) / (R * 0.9), 2.0));
+    c += stone(p, lin(vec3(0.5, 0.62, 0.66))) * k * 0.22 * smoothstep(copH - 22.0, copH, p.y);
+    c *= mix(1.0, 0.4, smoothstep(copH - 0.9, copH, p.y));
+    return c;
+  }
+  float depth = 1.4;
+  vec2 g = waveGrad(p, t, 0.03);
+  vec2 fp = p + g * 15.0;
+  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.20, 0.52, 0.66)), lin(vec3(0.12, 0.42, 0.58)), lin(vec3(0.5, 0.62, 0.66)));
+  float I = pow(lampLight(fp * vec2(1.0, 1.0), L1, R).x, 2.4);
+  if (lamps > 1.5) I += pow(lampLight(fp, L2, R).x, 2.4);
+  float cs = caustic(fp / 26.0, t * 2.0);
+  vec3 c = waterShade(fl, depth, 0.006 + 1.4 * I, cs * I * 0.9, lampCol);
+  c *= mix(vec3(1.0), lampCol, 0.55);
+  float d1 = length((p - L1) * vec2(1.0, 0.8));
+  float glow = exp(-d1 / (R * 0.45));
+  float hot = exp(-d1 * d1 / (R * R * 0.035));
+  if (lamps > 1.5){ float d2 = length((p - L2) * vec2(1.0, 0.8)); glow += exp(-d2 / (R * 0.45)); hot += exp(-d2 * d2 / (R * R * 0.035)); }
+  c += lampCol * (glow * 0.3 + hot * 1.2);
+  c += glint(p, t) * 0.35 * (0.2 + I);
+  return c;
+}
+vec3 sceneSpa(vec2 p, float t){            // 3: SPA redondo com jatos
+  float W = uRes.x / uRes.y * uWorldH;
+  vec2 C = vec2(W * 0.5, uWorldH * 0.5);
+  float Rw = uWorldH * 0.40;
+  vec2 d = p - C; float r = length(d);
+  if (r > Rw){
+    vec3 c = stone(p, STONE());
+    float edge = r - Rw;
+    c *= mix(0.55, 1.0, smoothstep(0.0, 1.2, edge));
+    c += (1.0 - smoothstep(1.4, 3.8, edge)) * smoothstep(0.6, 1.4, edge) * 0.1;
+    if (r > Rw + 22.0){ float dd = abs(fract((p.x + p.y * 0.0) / 60.0 + 0.5) - 0.5) * 60.0; }
+    return c;
+  }
+  float depth = 0.9;
+  vec2 g = waveGrad(p, t, 0.06) * 1.6;
+  vec2 fp = p + g * 14.0;
+  vec3 fl = mosaic(fp, 2.4, lin(vec3(0.34, 0.70, 0.80)), lin(vec3(0.20, 0.55, 0.70)), GROUT());
+  float cs = caustic(fp / 21.0, t * 3.0);
+  float shadow = mix(0.5, 1.0, smoothstep(0.0, 12.0, Rw - r));
+  vec3 c = waterShade(fl, depth, 0.6 * shadow, cs * shadow * 0.9, lin(vec3(0.96, 1.0, 0.95)));
+  // jatos: espuma e bolhas perto da borda
+  float foamMask = 0.0;
+  for (int i = 0; i < 6; i++){
+    float a = 6.2831 * float(i) / 6.0 + 0.4;
+    vec2 J = C + vec2(cos(a), sin(a)) * (Rw - 6.0);
+    foamMask += exp(-dot(p - J, p - J) / (uWorldH * uWorldH * 0.012));
+  }
+  foamMask = clamp(foamMask, 0.0, 1.0);
+  vec2 bq = p / 1.6; vec2 bi = floor(bq); vec2 bf = fract(bq) - 0.5 - (hash2(bi) - 0.5) * 0.5;
+  float br = 0.12 + 0.22 * hash(bi + 3.0);
+  float bd = length(bf);
+  float ring = smoothstep(br, br - 0.05, bd) - smoothstep(br - 0.06, br - 0.12, bd);
+  float present = step(1.0 - foamMask * 0.95, hash(bi + 9.0));
+  float foam = smoothstep(0.42, 0.75, fbm(p * 0.18 + t) ) * foamMask;
+  c = mix(c, lin(vec3(0.92, 0.97, 0.97)), clamp(ring * present * 0.9 + foam * 0.8, 0.0, 1.0));
+  c += glint(p, t) * 1.6 * (0.5 + foamMask);
+  return c;
+}
+
+void main(){
+  vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = frag / uRes.y * uWorldH; // em cm
+  float t = uTime;
+  vec3 col;
+  if (uScene < 0.5) col = sceneNight(p, t, 2.0, uWorldH * 0.16);
+  else if (uScene < 1.5) col = sceneDay(p, t);
+  else if (uScene < 2.5) col = sceneNight(p, t, 1.0, uWorldH * 0.12);
+  else if (uScene < 3.5) col = sceneSpa(p, t);
+  else if (uScene < 4.5) col = sceneCorner(p, t);
+  else if (uScene < 5.5) col = sceneSteps(p, t);
+  else if (uScene < 6.5) col = sceneClear(p, t);
+  else col = sceneNight(p, t, 1.0, -10.0);
+  col = col / (1.0 + col * 0.25);            // tone map suave
+  col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+  col += (hash(frag * 1.31) - 0.5) * 0.018; // grão
+  gl_FragColor = vec4(col, 1.0);
+}
+</script>
+<script>
+const P = new URLSearchParams(location.search);
+const W = +P.get('w'), H = +P.get('h');
+const c = document.getElementById('c');
+c.width = W; c.height = H;
+const gl = c.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, document.getElementById('fs').textContent));
+gl.linkProgram(prog); gl.useProgram(prog);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+gl.uniform2f(gl.getUniformLocation(prog, 'uRes'), W, H);
+gl.uniform1f(gl.getUniformLocation(prog, 'uScene'), +P.get('scene'));
+gl.uniform1f(gl.getUniformLocation(prog, 'uTime'), +(P.get('t') || 0));
+gl.uniform1f(gl.getUniformLocation(prog, 'uSeed'), +(P.get('seed') || 1));
+gl.uniform1f(gl.getUniformLocation(prog, 'uWorldH'), +(P.get('world') || 120));
+gl.viewport(0, 0, W, H);
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+gl.finish();
+window.png = c.toDataURL('image/png');
+window.done = true;
+</script>
+</body>
+</html>
