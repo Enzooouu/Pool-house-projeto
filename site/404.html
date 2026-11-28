@@ -5,18 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada | Pool House</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2238">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-@font-face { font-family: "Bricolage"; src: url("/assets/fonts/bricolage-var.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
-body { margin: 0; min-height: 100svh; display: grid; align-content: center; gap: 24px; padding: 24px; background: #0D2A31; color: #ECF5F3; font-family: "Bricolage", system-ui, sans-serif; }
-h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.035em; }
-p { margin: 0; font-size: 1.125rem; color: #A6C3C5; max-width: 40ch; }
-a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 28px; background: #5BE3D4; color: #04232A; font-weight: 600; text-decoration: none; justify-self: start; }
+@font-face { font-family: "Marcellus"; src: url("/assets/fonts/marcellus-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/assets/fonts/figtree-var.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 24px; padding: 32px 16px; text-align: center; background: #0D2238; color: #EEF2F7; font: 400 1.125rem/1.55 "Figtree", system-ui, sans-serif; }
+img { width: 220px; height: auto; }
+h1 { margin: 0; font: 400 clamp(2rem, 6vw, 3.5rem)/1.08 "Marcellus", Georgia, serif; }
+p { margin: 0; color: #B9C7D6; max-width: 36ch; }
+.acts { display: grid; gap: 12px; width: 100%; max-width: 360px; }
+a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 28px; font-weight: 600; text-decoration: none; border: 2px solid transparent; }
+.wa { background: #5EC4F6; color: #04172A; }
+.line { color: #EEF2F7; border-color: rgba(238, 242, 247, .55); }
 </style>
 </head>
 <body>
+<img src="/img/logo-pool-house-560.webp" width="560" height="361" alt="Pool House">
 <h1>Esta página não existe</h1>
-<p>O endereço pode ter mudado. Volte para o início para ver os serviços da Pool House em Uberaba.</p>
-<a href="/">Voltar para o início</a>
+<p>O endereço pode ter mudado. Volte para o início ou fale com a Pool House, em Uberaba.</p>
+<div class="acts">
+  <a class="line" href="/">Voltar para o início</a>
+  <a class="wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
+  <a class="line" href="tel:+5534991810005">Ligar (34) 99181-0005</a>
+</div>
 </body>
 </html>

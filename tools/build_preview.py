@@ -25,7 +25,7 @@ def biggest(srcset):
 html = (SITE / "index.html").read_text()
 html = re.sub(r'<link rel="preload"[^>]*>\n?', "", html)
 html = re.sub(r'<link rel="(icon|apple-touch-icon|manifest)"[^>]*>\n?', "", html)
-html = html.replace('url("assets/fonts/bricolage-var.woff2")', f'url("{data_uri("assets/fonts/bricolage-var.woff2")}")')
+html = re.sub(r'url\("(assets/fonts/[^"]+\.woff2)"\)', lambda m: f'url("{data_uri(m.group(1))}")', html)
 
 
 def img_tag(m):
