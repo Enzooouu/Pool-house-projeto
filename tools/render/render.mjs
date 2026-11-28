@@ -24,7 +24,7 @@ export const jobs = [
   { name: 'galeria-03',      scene: 5, w: 1200, h: 800,  world: 170, t: 1.2, seed: 8 },
   { name: 'galeria-04',      scene: 4, w: 1000, h: 1250, world: 150, t: 3.7, seed: 10 },
   { name: 'galeria-05',      scene: 3, w: 1000, h: 1000, world: 200, t: 5.5, seed: 11 },
-  { name: 'galeria-06',      scene: 7, w: 1200, h: 800,  world: 140, t: 7.9, seed: 13 },
+  { name: 'galeria-06',      scene: 8, w: 1200, h: 800,  world: 140, t: 7.9, seed: 13 },
 ];
 
 const only = process.argv.slice(2);

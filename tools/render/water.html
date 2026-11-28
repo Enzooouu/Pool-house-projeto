@@ -160,6 +160,16 @@ vec3 sceneClear(vec2 p, float t){          // 6: água cristalina, raso
   c += glint(p, t) * 1.6;
   return c;
 }
+vec3 sceneDeep(vec2 p, float t){           // 8: área funda, pastilha azul-cobalto
+  vec2 g = waveGrad(p, t, 0.03);
+  float depth = 1.9;
+  vec2 fp = p + g * 18.0;
+  vec3 fl = mosaic(fp, 2.6, lin(vec3(0.20, 0.50, 0.78)), lin(vec3(0.12, 0.38, 0.68)), lin(vec3(0.72, 0.82, 0.86)));
+  float cs = caustic(fp / 30.0, t * 2.2);
+  vec3 c = waterShade(fl, depth, 0.75, cs * 0.75, lin(vec3(0.95, 1.0, 1.0)));
+  c += glint(p, t) * 1.5;
+  return c;
+}
 vec3 lampLight(vec2 p, vec2 L, float R){
   vec2 d = p - L;
   float r2 = dot(d, d) / (R * R);
@@ -247,7 +257,8 @@ void main(){
   else if (uScene < 4.5) col = sceneCorner(p, t);
   else if (uScene < 5.5) col = sceneSteps(p, t);
   else if (uScene < 6.5) col = sceneClear(p, t);
-  else col = sceneNight(p, t, 1.0, -10.0);
+  else if (uScene < 7.5) col = sceneNight(p, t, 1.0, -10.0);
+  else col = sceneDeep(p, t);
   col = col / (1.0 + col * 0.25);            // tone map suave
   col = pow(max(col, 0.0), vec3(1.0 / 2.2));
   col += (hash(frag * 1.31) - 0.5) * 0.018; // grão

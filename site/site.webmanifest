@@ -1,0 +1,14 @@
+{
+  "name": "Pool House",
+  "short_name": "Pool House",
+  "description": "Piscinas e SPA, automação, manutenção e assistência técnica em Uberaba-MG.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0D2A31",
+  "theme_color": "#0D2A31",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
