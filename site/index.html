@@ -377,7 +377,7 @@ address { font-style: normal; }
   top: calc(var(--i) * var(--band));
   display: grid;
   grid-template-rows: var(--band) auto auto;
-  min-height: 70svh;
+  align-content: start;
   margin-inline: var(--gutter);
   border-radius: var(--r-out);
   padding: 0 var(--pad) var(--pad);
@@ -395,7 +395,7 @@ address { font-style: normal; }
 }
 .sheet__media { border-radius: var(--r-in); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
 .sheet__media img { width: 100%; height: 100%; object-fit: cover; }
-.sheet__body { padding: 24px 12px 12px; display: grid; gap: 22px; align-content: start; }
+.sheet__body { padding: 20px 12px 16px; display: grid; gap: 20px; align-content: start; }
 .sheet__body p { line-height: 1.5; max-width: 40ch; }
 .sheet__body .btn { justify-self: start; }
 .sheet--2 .sheet__body p, .sheet--3 .sheet__body p { color: var(--ink); }
@@ -667,7 +667,7 @@ a.row:hover { background: var(--surface-2); }
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="bar">
-  <a class="bar__brand" href="#topo"><img src="/img/logo-pool-house-280.webp" srcset="/img/logo-pool-house-280.webp 280w, /img/logo-pool-house-560.webp 560w" sizes="(min-width: 768px) 92px, 78px" width="280" height="180" alt="Pool House"></a>
+  <a class="bar__brand" href="#topo"><img src="/img/logo-pool-house-160.webp" srcset="/img/logo-pool-house-160.webp 160w, /img/logo-pool-house-320.webp 320w" sizes="(min-width: 768px) 92px, 78px" width="160" height="103" alt="Pool House"></a>
   <nav class="bar__nav" aria-label="Seções">
     <a href="#servicos">Serviços</a>
     <a href="#avaliacoes">Avaliações</a>
