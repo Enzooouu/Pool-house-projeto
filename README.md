@@ -8,14 +8,14 @@ HTML, CSS e JS puros, sem build: a pasta publicada é `site/`.
 ```
 site/
   index.html          página inteira (CSS e JS embutidos)
-  img/                imagens WebP (ilustrações provisórias e logo)
+  img/                logo em WebP (três tamanhos)
   assets/fonts/       Marcellus (títulos) e Figtree (texto), licença OFL
   _headers            cabeçalhos da Netlify: segurança, cache e o noindex da prévia
   og.jpg              imagem de compartilhamento (WhatsApp, redes)
   logo-pool-house.png logo em fundo marinho (usada nos dados estruturados)
   robots.txt, sitemap.xml, llms.txt, site.webmanifest, 404.html, favicon.ico
 tools/
-  render/             gera as imagens ilustrativas de água (WebGL + Playwright)
+  render/             gerador das antigas ilustrações de água (não usadas na prévia atual)
   logo/               recorte da logo a partir do print enviado
   og.html             modelo da imagem de compartilhamento
   deploy.py           publica site/ na Netlify (poolhouse-previa)
@@ -26,22 +26,14 @@ relatorios/revisao/   revisão por personas (avaliações, screenshots e lista u
 
 ## Imagens
 
-As imagens de piscina são ilustrações geradas por código ("imagem ilustrativa" no texto alternativo e no rodapé).
-A galeria foi retirada até chegarem as fotos reais das obras: ilustração em galeria passa a impressão de obra inventada.
+A prévia não usa nenhuma imagem de piscina: as ilustrações geradas por código passavam a impressão de obra
+inventada. O topo é marinho com um brilho em CSS e os cartões de serviço têm ícone e texto.
+Quando chegarem as fotos reais das obras, da loja e da equipe:
 
-Onde as ilustrações aparecem hoje:
-
-| Onde | Arquivos | Proporção |
-| --- | --- | --- |
-| Fundo do topo | `hero-dia-900.webp`, `hero-dia-1400.webp` | 4:5 |
-| Serviço: Piscinas e SPA | `servico-spa-700.webp`, `servico-spa-1200.webp` | 4:3 |
-| Serviço: Automação | `servico-automacao-700.webp`, `servico-automacao-1200.webp` | 4:3 |
-| Serviço: Manutenção | `servico-manutencao-700.webp`, `servico-manutencao-1200.webp` | 4:3 |
-
-Para trocar por fotos reais, use **nomes de arquivo novos** (por exemplo `servico-spa-obra-700.webp`) e atualize o `src`,
-o `srcset` e o `alt` no `index.html`: as imagens ficam em cache por 1 ano, então reaproveitar o nome faria quem já visitou
-continuar vendo a ilustração. Retire "(imagem ilustrativa)" dos textos alternativos e o aviso do rodapé.
-Com as fotos das obras, vale voltar com uma galeria (seção entre Avaliações e Orçamento) e com o item "Galeria" no menu.
+- Cartões de serviço: volte com uma `<figure class="card__media">` com a foto (proporção 16:10) antes do `card__body`
+  e tire o `card__icon` (o CSS de `.card__media` continua no `index.html`, com o raio de 28 px que fecha os cantos concêntricos).
+- Galeria: vale criar uma seção entre Avaliações e Orçamento e pôr "Galeria" no menu.
+- Imagens ficam em cache por 1 ano (site/_headers): ao trocar uma foto, use um nome de arquivo novo.
 
 Para converter fotos em WebP leve (exemplo com Python/Pillow):
 
