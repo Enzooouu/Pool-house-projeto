@@ -16,12 +16,16 @@ if len(sys.argv) != 2 or not re.match(r"^https://[a-z0-9.-]+\.[a-z]{2,}/?$", sys
     sys.exit("Uso: python3 tools/lancar.py https://www.seudominio.com.br")
 new = sys.argv[1].rstrip("/") + "/"
 
+trocados = 0
 for f in sorted((ROOT / "site").rglob("*")):
     if f.suffix in {".html", ".txt", ".xml", ".webmanifest"}:
         s = f.read_text()
         if OLD in s:
             f.write_text(s.replace(OLD, new))
+            trocados += 1
             print("domínio trocado:", f.relative_to(ROOT))
+if not trocados:
+    print("aviso: nenhum arquivo ainda usa", OLD, "- o domínio já foi trocado antes?")
 
 hdr = ROOT / "site" / "_headers"
 s = hdr.read_text()
@@ -29,3 +33,8 @@ s2 = s.replace("  X-Robots-Tag: noindex\n", "")
 if s2 != s:
     hdr.write_text(s2)
     print("noindex da prévia retirado de site/_headers")
+else:
+    print("aviso: site/_headers já estava sem o noindex da prévia")
+print()
+print("Depois de publicar: defina o domínio como principal na Netlify, cadastre-o no Google Search Console")
+print("(envie o sitemap.xml) e atualize o site no Perfil da Empresa no Google.")

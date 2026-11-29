@@ -68,6 +68,13 @@ python3 tools/lancar.py https://www.dominio-da-pool-house.com.br
 python3 tools/deploy.py
 ```
 
+Depois de publicar no domínio próprio:
+
+1. Na Netlify, adicionar o domínio e marcar como principal (o endereço `netlify.app` passa a redirecionar).
+2. No Google Search Console, cadastrar o domínio e enviar `sitemap.xml`.
+3. No Perfil da Empresa no Google, trocar o site para o domínio novo.
+4. Rodar o Teste de pesquisa aprimorada do Google na página para conferir os dados estruturados.
+
 ## Prévia em arquivo único
 
 `relatorios/previa-pool-house.html` tem tudo embutido e abre direto no celular ou no computador, sem servidor.
