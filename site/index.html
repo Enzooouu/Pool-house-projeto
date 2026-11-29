@@ -412,12 +412,11 @@ address { font-style: normal; }
 .card__media img { transform: scale(1.12); transition: transform 1.6s var(--ease); }
 .card.in .card__media img, .no-js .card__media img { transform: scale(1); }
 .card:hover .card__media img { transform: scale(1.04); }
-.card__media--store {
-  position: relative; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 14px;
-  background: radial-gradient(80% 90% at 50% 0%, #1F4C78 0%, var(--bg) 70%); color: var(--accent);
+.card__media--slot {
+  display: grid; place-items: center; padding: 24px;
+  background: #000; color: #FFFFFF; text-align: center;
 }
-.card__media--store svg { width: 88px; height: 88px; }
-.card__media--store span { font-size: var(--t-small); font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.card__media--slot span { max-width: 28ch; font-size: var(--t-body); font-weight: 600; line-height: 1.4; text-wrap: balance; }
 /* ícone no canto do cartão: 16 de raio + 24 de distância = 40, o raio do cartão */
 .card__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--bg); color: var(--accent); margin-bottom: 14px; }
 .card__icon svg { width: 32px; height: 32px; }
@@ -717,9 +716,9 @@ textarea.input { min-height: 88px; resize: vertical; }
       </div>
       <div class="cards">
         <article class="rv card" style="--d:0" aria-labelledby="s1">
-          <figure class="card__media">
-            <img src="img/servico-spa-700.webp" srcset="img/servico-spa-700.webp 700w, img/servico-spa-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="SPA redondo com jatos de água e borda de pedra, visto de cima (imagem ilustrativa)">
-          </figure>
+          <div class="card__media card__media--slot" role="img" aria-label="Espaço para foto: Foto de uma piscina com SPA feita pela Pool House">
+            <span>Foto de uma piscina com SPA feita pela Pool House</span>
+          </div>
           <div class="card__body">
             <p class="kicker">Para o seu projeto novo</p>
             <h3 class="card__name" id="s1">Piscinas e SPA</h3>
@@ -728,9 +727,9 @@ textarea.input { min-height: 88px; resize: vertical; }
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20piscina%20ou%20SPA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir orçamento</a>
         </article>
         <article class="rv card" style="--d:1" aria-labelledby="s2">
-          <figure class="card__media">
-            <img src="img/servico-automacao-700.webp" srcset="img/servico-automacao-700.webp 700w, img/servico-automacao-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Piscina à noite com refletor subaquático aceso (imagem ilustrativa)">
-          </figure>
+          <div class="card__media card__media--slot" role="img" aria-label="Espaço para foto: Foto da automação instalada: painel ou aplicativo controlando a piscina">
+            <span>Foto da automação instalada: painel ou aplicativo controlando a piscina</span>
+          </div>
           <div class="card__body">
             <h3 class="card__name" id="s2">Automação de piscinas</h3>
             <p>Automação para a sua piscina funcionar com mais conforto e menos preocupação no dia a dia.</p>
@@ -738,9 +737,9 @@ textarea.input { min-height: 88px; resize: vertical; }
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20automa%C3%A7%C3%A3o%20de%20piscina." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir orçamento</a>
         </article>
         <article class="rv card" style="--d:0" id="manutencao" aria-labelledby="s3">
-          <figure class="card__media">
-            <img src="img/servico-manutencao-700.webp" srcset="img/servico-manutencao-700.webp 700w, img/servico-manutencao-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Água cristalina sobre pastilhas claras, com reflexos de luz (imagem ilustrativa)">
-          </figure>
+          <div class="card__media card__media--slot" role="img" aria-label="Espaço para foto: Foto da equipe da Pool House fazendo manutenção em uma piscina">
+            <span>Foto da equipe da Pool House fazendo manutenção em uma piscina</span>
+          </div>
           <div class="card__body">
             <p class="kicker">Para a piscina que você já tem</p>
             <h3 class="card__name" id="s3">Manutenção e assistência técnica</h3>
@@ -749,9 +748,8 @@ textarea.input { min-height: 88px; resize: vertical; }
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20minha%20piscina%20precisa%20de%20manuten%C3%A7%C3%A3o%20ou%20conserto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir manutenção</a>
         </article>
         <article class="rv card" style="--d:1" aria-labelledby="s4">
-          <div class="card__media card__media--store" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><use href="#i-store"/></svg>
-            <span>Pool House · São Benedito</span>
+          <div class="card__media card__media--slot" role="img" aria-label="Espaço para foto: Foto da fachada ou do interior da loja da Pool House">
+            <span>Foto da fachada ou do interior da loja da Pool House</span>
           </div>
           <div class="card__body">
             <p class="kicker">Loja física em Uberaba</p>
@@ -949,7 +947,7 @@ textarea.input { min-height: 88px; resize: vertical; }
         </ul>
       </div>
     </div>
-    <p class="foot__legal"><span>© 2026 Pool House</span><span>Uberaba - MG</span><span>Imagens ilustrativas</span></p>
+    <p class="foot__legal"><span>© 2026 Pool House</span><span>Uberaba - MG</span></p>
   </div>
 </footer>
 

@@ -8,7 +8,7 @@ HTML, CSS e JS puros, sem build: a pasta publicada é `site/`.
 ```
 site/
   index.html          página inteira (CSS e JS embutidos)
-  img/                logo e imagens ilustrativas dos serviços (WebP)
+  img/                logo em WebP (três tamanhos)
   assets/fonts/       Marcellus (títulos) e Figtree (texto), licença OFL
   _headers            cabeçalhos da Netlify: segurança, cache e o noindex da prévia
   og.jpg              imagem de compartilhamento (WhatsApp, redes)
@@ -26,15 +26,17 @@ relatorios/revisao/   revisão por personas (avaliações, screenshots e lista u
 
 ## Imagens e animação
 
-- Topo: água animada em WebGL (cáusticas, a luz da água em movimento), feita por código no próprio `index.html`.
-  Pausa quando sai da tela e fica parada para quem ativou "reduzir movimento" no aparelho.
-- Cartões de serviço: três renderizações de água geradas por código, marcadas como "imagem ilustrativa"
-  no texto alternativo e no rodapé. O cartão da loja usa um painel com ícone, sem foto.
-- Seções e cartões entram com um leve fade ao rolar; o "5,0" conta até a nota.
+- Topo: água animada em WebGL (cáusticas), feita por código no próprio `index.html`. Começa depois do carregamento,
+  pausa fora da tela e fica parada para quem ativou "reduzir movimento".
+- Cartões de serviço: blocos pretos no formato exato da foto (16:10, cantos de 28 px) com a descrição da foto que vai ali.
+  Para pôr a foto real, troque o `<div class="card__media card__media--slot">` por:
 
-Quando chegarem as fotos reais, troque as imagens dos cartões (`servico-*-700.webp` e `-1200.webp`, proporção 16:10)
-usando **nomes de arquivo novos** (as imagens ficam em cache por 1 ano em `site/_headers`), atualize `src`, `srcset` e `alt`
-e tire "(imagem ilustrativa)" e o aviso do rodapé. Com as fotos das obras vale voltar com uma galeria entre Avaliações e Orçamento.
+```html
+<figure class="card__media"><img src="img/NOME-700.webp" srcset="img/NOME-700.webp 700w, img/NOME-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="750" loading="lazy" decoding="async" alt="DESCRIÇÃO DA FOTO"></figure>
+```
+
+  Use nomes de arquivo novos a cada troca (as imagens ficam em cache por 1 ano em `site/_headers`).
+- Seções e cartões entram com um leve fade ao rolar; o "5,0" conta até a nota.
 
 ```bash
 python3 -c "from PIL import Image; im=Image.open('foto.jpg'); im.thumbnail((1200,1200)); im.save('servico-spa-obra-1200.webp', quality=72)"
