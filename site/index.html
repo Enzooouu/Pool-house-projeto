@@ -340,6 +340,13 @@ address { font-style: normal; }
 .menu__panel .btn--line { margin-top: 4px; }
 
 /* ---------- topo ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero__water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.6s ease; }
+.hero__water.on { opacity: 1; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 34, 56, 0) 55%, var(--bg) 100%);
+}
 .hero {
   background:
     radial-gradient(70% 55% at 50% 0%, rgba(94, 196, 246, .16) 0%, rgba(94, 196, 246, 0) 70%),
@@ -365,7 +372,8 @@ address { font-style: normal; }
 .rating strong { color: var(--ink); font-weight: 700; }
 .stars { display: inline-flex; gap: 2px; color: var(--accent); }
 .stars svg { width: 18px; height: 18px; }
-.call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+.call { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.call span { text-decoration: underline; text-underline-offset: 4px; }
 .call svg { width: 18px; height: 18px; color: var(--accent); }
 .status { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .status::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #8DA0B6; }
@@ -374,6 +382,16 @@ address { font-style: normal; }
 .status.is-open { color: var(--ink); }
 .status.is-open::before { background: #5FD39A; }
 .status[hidden] { display: none; }
+
+/* ---------- entrada ao rolar ---------- */
+.js .rv { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 110ms); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .hero__in > * { animation: rise 1s var(--ease) both; }
+.js .hero__in > :nth-child(2) { animation-delay: .1s; }
+.js .hero__in > :nth-child(3) { animation-delay: .2s; }
+.js .hero__in > :nth-child(4) { animation-delay: .3s; }
+.js .hero__in > :nth-child(5) { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* ---------- serviços ---------- */
 .services { padding-block: var(--section); }
@@ -390,7 +408,16 @@ address { font-style: normal; }
 .card__media { border-radius: var(--r-in); overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; }
 
-.card__body { display: grid; gap: 10px; align-content: start; justify-items: start; padding: 12px 12px 28px; flex: 1; }
+.card__body { display: grid; gap: 10px; align-content: start; justify-items: start; padding: 22px 12px 28px; flex: 1; }
+.card__media img { transform: scale(1.12); transition: transform 1.6s var(--ease); }
+.card.in .card__media img, .no-js .card__media img { transform: scale(1); }
+.card:hover .card__media img { transform: scale(1.04); }
+.card__media--store {
+  position: relative; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: radial-gradient(80% 90% at 50% 0%, #1F4C78 0%, var(--bg) 70%); color: var(--accent);
+}
+.card__media--store svg { width: 88px; height: 88px; }
+.card__media--store span { font-size: var(--t-small); font-weight: 600; letter-spacing: .02em; color: var(--muted); }
 /* ícone no canto do cartão: 16 de raio + 24 de distância = 40, o raio do cartão */
 .card__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--bg); color: var(--accent); margin-bottom: 14px; }
 .card__icon svg { width: 32px; height: 32px; }
@@ -505,7 +532,7 @@ textarea.input { min-height: 88px; resize: vertical; }
 .foot__cols address, .foot__cols p:not(.foot__label) { color: var(--muted); }
 .foot__cols a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .foot__cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.foot__links { display: grid; margin-top: -10px; }
+.foot__links { display: grid; gap: 4px; margin-top: -10px; }
 .foot__legal { font-size: var(--t-small); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid var(--line-dark); padding-top: 24px; }
 
 /* ---------- atalho fixo: celular (barra) e computador (botão) ---------- */
@@ -559,8 +586,8 @@ textarea.input { min-height: 88px; resize: vertical; }
   .hero__title, .hero__lead, .hero__actions, .hero__meta { grid-column: 7 / 13; }
   .hero__title { max-width: 14ch; }
   .hero__lead { max-width: 36ch; text-wrap: pretty; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; max-width: none; width: auto; justify-content: start; }
-  .hero__actions .btn { width: auto; white-space: nowrap; }
+  .hero__actions { display: grid; gap: 12px; width: min(100%, 380px); max-width: none; }
+  .hero__actions .btn { width: 100%; white-space: nowrap; }
   .hero__meta { justify-content: start; }
 
   .services__head { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
@@ -591,9 +618,6 @@ textarea.input { min-height: 88px; resize: vertical; }
   .where__in { grid-template-columns: repeat(12, 1fr); gap: 24px; }
   .info { grid-column: 1 / 6; }
   .info__actions { grid-template-columns: 1fr; }
-}
-@media (min-width: 1280px) {
-  .info__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map { grid-column: 6 / 13; }
   .map__frame { aspect-ratio: auto; height: 100%; min-height: 420px; }
 
@@ -604,10 +628,15 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   .dock { display: none; }
 }
+@media (min-width: 1280px) {
+  .info__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  .js .rv { opacity: 1; transform: none; }
+  .card__media img { transform: none; }
 }
 </style>
 </head>
@@ -654,10 +683,11 @@ textarea.input { min-height: 88px; resize: vertical; }
 
 <main id="conteudo">
   <section class="hero dark" id="topo" aria-labelledby="titulo">
+    <canvas class="hero__water" data-water aria-hidden="true"></canvas>
     <div class="wrap hero__in">
       <img class="hero__logo" data-hero-logo src="img/logo-pool-house-560.webp" srcset="img/logo-pool-house-560.webp 560w, img/logo-pool-house-1000.webp 1000w" sizes="(min-width: 1000px) 440px, 260px" width="1000" height="644" alt="Pool House" fetchpriority="high">
       <h1 class="hero__title" id="titulo">Piscinas e SPA de alto padrão em Uberaba</h1>
-      <p class="hero__lead">Para o seu projeto novo e para a piscina que você já tem: automação, manutenção, conserto e loja de equipamentos.</p>
+      <p class="hero__lead">Piscinas e SPA para o seu projeto novo. Automação, manutenção, conserto e loja de equipamentos para a piscina que você já tem.</p>
       <div class="hero__actions" data-hero-cta>
         <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>
@@ -673,7 +703,7 @@ textarea.input { min-height: 88px; resize: vertical; }
           <span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
           <span><strong>5,0</strong> no Google</span>
         </a>
-        <a class="call" href="tel:+5534991810005"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-tel"/></svg>Ligar <span class="nw">(34) 99181-0005</span></a>
+        <a class="call" href="tel:+5534991810005"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-tel"/></svg><span class="nw">Ligar (34) 99181-0005</span></a>
         <p class="status" data-status hidden></p>
       </div>
     </div>
@@ -681,43 +711,53 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   <section class="services light" id="servicos" aria-labelledby="servicos-titulo">
     <div class="wrap">
-      <div class="services__head">
+      <div class="rv services__head">
         <h2 class="h2" id="servicos-titulo">Serviços para piscinas em Uberaba</h2>
         <p class="intro">Do projeto novo à manutenção da piscina que você já tem, com loja própria em Uberaba.</p>
       </div>
       <div class="cards">
-        <article class="card" aria-labelledby="s1">
+        <article class="rv card" style="--d:0" aria-labelledby="s1">
+          <figure class="card__media">
+            <img src="img/servico-spa-700.webp" srcset="img/servico-spa-700.webp 700w, img/servico-spa-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="SPA redondo com jatos de água e borda de pedra, visto de cima (imagem ilustrativa)">
+          </figure>
           <div class="card__body">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-pool"/></svg></span>
+            <p class="kicker">Para o seu projeto novo</p>
             <h3 class="card__name" id="s1">Piscinas e SPA</h3>
             <p>Piscinas e SPA de alto padrão, com equipamentos de qualidade e uma equipe capacitada.</p>
           </div>
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20piscina%20ou%20SPA." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir orçamento</a>
         </article>
-        <article class="card" aria-labelledby="s2">
+        <article class="rv card" style="--d:1" aria-labelledby="s2">
+          <figure class="card__media">
+            <img src="img/servico-automacao-700.webp" srcset="img/servico-automacao-700.webp 700w, img/servico-automacao-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Piscina à noite com refletor subaquático aceso (imagem ilustrativa)">
+          </figure>
           <div class="card__body">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-auto"/></svg></span>
             <h3 class="card__name" id="s2">Automação de piscinas</h3>
             <p>Automação para a sua piscina funcionar com mais conforto e menos preocupação no dia a dia.</p>
           </div>
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20automa%C3%A7%C3%A3o%20de%20piscina." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir orçamento</a>
         </article>
-        <article class="card" id="manutencao" aria-labelledby="s3">
+        <article class="rv card" style="--d:0" id="manutencao" aria-labelledby="s3">
+          <figure class="card__media">
+            <img src="img/servico-manutencao-700.webp" srcset="img/servico-manutencao-700.webp 700w, img/servico-manutencao-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Água cristalina sobre pastilhas claras, com reflexos de luz (imagem ilustrativa)">
+          </figure>
           <div class="card__body">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-wrench"/></svg></span>
             <p class="kicker">Para a piscina que você já tem</p>
             <h3 class="card__name" id="s3">Manutenção e assistência técnica</h3>
             <p>Manutenção e conserto com pontualidade e responsabilidade, dois pontos que os clientes mais elogiam.</p>
           </div>
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20minha%20piscina%20precisa%20de%20manuten%C3%A7%C3%A3o%20ou%20conserto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Pedir manutenção</a>
         </article>
-        <article class="card" aria-labelledby="s4">
+        <article class="rv card" style="--d:1" aria-labelledby="s4">
+          <div class="card__media card__media--store" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><use href="#i-store"/></svg>
+            <span>Pool House · São Benedito</span>
+          </div>
           <div class="card__body">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-store"/></svg></span>
             <p class="kicker">Loja física em Uberaba</p>
             <h3 class="card__name" id="s4">Loja de equipamentos</h3>
             <p>Na loja, em Uberaba, você encontra equipamentos de qualidade para a sua piscina.</p>
-            <p class="card__facts">Av. Cap. Manoel Prata, 1009 - São Benedito<br>Segunda a sexta, 8h às 18h · Sábado, 8h às 12h</p>
+            <p class="card__facts">Av. Cap. Manoel Prata, <span class="nw">1009 - São Benedito</span>, Uberaba - MG<br> <span class="nw">Segunda a sexta, 8h às 18h</span> · <span class="nw">Sábado, 8h às 12h</span></p>
           </div>
           <a class="btn btn--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto%20na%20loja." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Perguntar na loja</a>
         </article>
@@ -728,14 +768,14 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   <section class="proof dark" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
     <div class="wrap proof__in">
-      <div class="proof__score">
-        <p class="proof__num" aria-hidden="true">5,0</p>
+      <div class="rv proof__score">
+        <p class="proof__num" aria-hidden="true" data-count>5,0</p>
         <p class="proof__cap">
           <span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
           <span>Nota 5,0 no Google</span>
         </p>
       </div>
-      <div class="proof__side">
+      <div class="rv proof__side" style="--d:1">
         <h2 class="h2" id="avaliacoes-titulo">O que os clientes mais destacam nas avaliações do Google</h2>
         <ul class="proof__list">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Atendimento humanizado</li>
@@ -753,12 +793,12 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   <section class="quote light" id="orcamento" aria-labelledby="orcamento-titulo">
     <div class="wrap quote__in">
-      <div class="quote__aside">
+      <div class="rv quote__aside">
         <h2 class="h2" id="orcamento-titulo">Peça seu orçamento</h2>
         <p class="intro">Escolha o serviço e a mensagem sai pronta no WhatsApp da Pool House.</p>
       </div>
 
-      <form class="card form" action="https://wa.me/5534991810005" method="get" target="_blank" data-quote aria-labelledby="orcamento-titulo">
+      <form class="rv card form" style="--d:1" action="https://wa.me/5534991810005" method="get" target="_blank" data-quote aria-labelledby="orcamento-titulo">
         <div class="form__body">
           <fieldset class="field">
             <legend>O que você precisa?</legend>
@@ -801,12 +841,12 @@ textarea.input { min-height: 88px; resize: vertical; }
         </div>
       </form>
 
-      <div class="quote__steps">
+      <div class="rv quote__steps">
         <h3 class="steps__title">Como funciona</h3>
         <ol class="steps">
           <li>Você envia a mensagem pelo WhatsApp ou liga para a loja.</li>
-          <li>Se puder, manda fotos e medidas da área ou da piscina.</li>
-          <li>A equipe responde com o orçamento e o prazo de cada etapa.</li>
+          <li>Se puder, manda fotos: da área, da piscina ou do problema.</li>
+          <li>A equipe responde com o orçamento e o prazo.</li>
         </ol>
       </div>
     </div>
@@ -814,31 +854,31 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   <section class="faq light" id="duvidas" aria-labelledby="duvidas-titulo">
     <div class="wrap faq__in">
-      <div class="faq__head">
+      <div class="rv faq__head">
         <h2 class="h2" id="duvidas-titulo">Perguntas frequentes</h2>
       </div>
       <div class="faq__list">
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Quais serviços a Pool House faz?</h3>
           <p class="faq__a">Piscinas e SPA de alto padrão, automação de piscinas, manutenção e assistência técnica. Na loja, em Uberaba, você também encontra equipamentos de qualidade para a sua piscina.</p>
         </div>
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Vocês fazem manutenção e conserto na piscina que eu já tenho?</h3>
           <p class="faq__a">Sim. A Pool House faz manutenção e assistência técnica de piscinas e SPA. Conte pelo WhatsApp <a href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20minha%20piscina%20precisa%20de%20manuten%C3%A7%C3%A3o%20ou%20conserto." target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a> o que está acontecendo e, se puder, mande fotos. Assim a equipe já entende o problema.</p>
         </div>
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Qual é o horário da loja? Vocês abrem aos sábados?</h3>
           <p class="faq__a">De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Aos domingos a loja fica fechada. Fora do horário, você pode deixar sua mensagem no WhatsApp.</p>
         </div>
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Como peço um orçamento?</h3>
           <p class="faq__a">Pelo WhatsApp <a href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a>: conte o que você precisa e, se puder, envie fotos e medidas da área ou da piscina. Se preferir, visite a loja na Av. Cap. Manoel Prata, <span class="nw">1009 -</span> São Benedito, Uberaba - MG, <span class="nw">38022-120</span>.</p>
         </div>
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Qual é o prazo de um serviço?</h3>
           <p class="faq__a">Depende do que você precisa: uma assistência técnica é bem diferente de uma piscina ou de um SPA. No orçamento, a equipe da Pool House informa o prazo de cada etapa. A pontualidade é um dos pontos mais elogiados pelos clientes.</p>
         </div>
-        <div class="faq__row">
+        <div class="rv faq__row">
           <h3 class="faq__q">Vocês atendem quais cidades?</h3>
           <p class="faq__a">A Pool House atende Uberaba e região. Se você está em outra cidade próxima, chame no WhatsApp <a href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20saber%20se%20voc%C3%AAs%20atendem%20na%20minha%20cidade." target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a> para confirmar o atendimento no seu endereço.</p>
         </div>
@@ -848,14 +888,14 @@ textarea.input { min-height: 88px; resize: vertical; }
 
   <section class="where dark" id="loja" aria-labelledby="loja-titulo">
     <div class="wrap">
-      <div class="where__head">
+      <div class="rv where__head">
         <h2 class="h2" id="loja-titulo">Loja e contato em Uberaba</h2>
         <p class="intro">Visite a loja no São Benedito ou fale com a equipe pelo WhatsApp ou por telefone.</p>
       </div>
       <div class="where__in">
-        <div class="info">
+        <div class="rv info">
           <div class="info__body">
-            <address class="info__addr"><strong class="nw">Pool House</strong> <span>Av. Cap. Manoel Prata, 1009,</span> <span>São Benedito, Uberaba - MG, <span class="nw">38022-120</span></span></address>
+            <address class="info__addr"><strong class="nw">Pool House</strong> <span>Av. Cap. Manoel Prata, <span class="nw">1009 - São Benedito</span></span> <span>Uberaba - MG, <span class="nw">38022-120</span></span></address>
             <dl class="hours">
               <dt>Segunda a sexta</dt><dd>8h às 18h</dd>
               <dt>Sábado</dt><dd>8h às 12h</dd>
@@ -869,7 +909,7 @@ textarea.input { min-height: 88px; resize: vertical; }
             <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-pin"/></svg>Como chegar</a>
           </div>
         </div>
-        <div class="map">
+        <div class="rv map" style="--d:1">
           <div class="map__frame">
             <iframe title="Mapa do Google com a localização da Pool House em Uberaba" src="https://www.google.com/maps?q=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
@@ -909,7 +949,7 @@ textarea.input { min-height: 88px; resize: vertical; }
         </ul>
       </div>
     </div>
-    <p class="foot__legal"><span>© 2026 Pool House</span><span>Uberaba - MG</span></p>
+    <p class="foot__legal"><span>© 2026 Pool House</span><span>Uberaba - MG</span><span>Imagens ilustrativas</span></p>
   </div>
 </footer>
 
@@ -938,14 +978,14 @@ textarea.input { min-height: 88px; resize: vertical; }
   // logo na barra só depois que a logo grande do topo sai da tela; atalhos fixos depois do botão do topo
   var bar = d.querySelector('[data-bar]'), heroLogo = d.querySelector('[data-hero-logo]');
   var dock = d.querySelector('[data-dock]'), heroCta = d.querySelector('[data-hero-cta]');
-  var hideDock = d.querySelectorAll('#loja, [data-foot]');
+  var hideDock = d.querySelectorAll('#orcamento form, #loja, [data-foot]');
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (e) {
       var gone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
       bar.classList.toggle('show-logo', gone); bar.classList.toggle('is-stuck', gone);
     }).observe(heroLogo);
     var ctaGone = false, blockers = 0, seen = new Map();
-    var paint = function () { var on = ctaGone && blockers === 0; dock.classList.toggle('is-on', on); bar.classList.toggle('dock-on', on); };
+    var paint = function () { var on = ctaGone && blockers === 0 && getComputedStyle(dock).display !== 'none'; dock.classList.toggle('is-on', on); bar.classList.toggle('dock-on', on); };
     new IntersectionObserver(function (e) { ctaGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; paint(); }).observe(heroCta);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { seen.set(x.target, x.isIntersecting); });
@@ -954,6 +994,86 @@ textarea.input { min-height: 88px; resize: vertical; }
     hideDock.forEach(function (el) { io.observe(el); });
   } else {
     bar.classList.add('show-logo');
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // entrada das seções ao rolar
+  var rv = d.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('in'); ro.unobserve(x.target);
+        if (x.target.querySelector('[data-count]')) count(x.target.querySelector('[data-count]'));
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    rv.forEach(function (el) { ro.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+  function count(el) {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1400), v = 5 * (1 - Math.pow(1 - k, 3));
+      el.textContent = v.toFixed(1).replace('.', ',');
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // água do topo: cáusticas em WebGL, só enquanto o topo está na tela
+  var cv = d.querySelector('[data-water]');
+  if (cv && !reduce) {
+    var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
+    if (gl) {
+      var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+      var FS = [
+        'precision mediump float;uniform vec2 r;uniform float t;',
+        'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}',
+        'float edge(vec2 p,float t){vec2 i=floor(p),f=fract(p);float a=8.,b=8.;',
+        'for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=.5+.45*sin(t+6.2831*h2(i+g));',
+        'float d=length(g+o-f);if(d<a){b=a;a=d;}else if(d<b){b=d;}}return b-a;}',
+        'void main(){vec2 uv=gl_FragCoord.xy/r.y;vec2 p=uv*3.2;',
+        'p+=.18*vec2(sin(p.y*1.7+t*.35),cos(p.x*1.3+t*.3));',
+        'float c1=pow(1.-smoothstep(0.,.16,edge(p,t*.55)),3.);',
+        'float c2=pow(1.-smoothstep(0.,.12,edge(p*1.6+3.1,t*.7+1.)),3.);',
+        'float c=c1*.75+c2*.4;',
+        'vec2 q=gl_FragCoord.xy/r;float v=smoothstep(1.15,.2,length((q-vec2(.5,.95))*vec2(1.,1.4)));',
+        'vec3 deep=vec3(.051,.133,.22),lit=vec3(.37,.77,.96);',
+        'gl_FragColor=vec4(lit,c*.34*v);}'
+      ].join('');
+      var sh = function (type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      var pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+        gl.useProgram(pr);
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        var uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
+        var scale = 0.35, run = false, raf = 0, last = 0, ready = false;
+        var size = function () {
+          var w = Math.round(cv.clientWidth * scale), h = Math.round(cv.clientHeight * scale);
+          if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+        };
+        var frame = function (ms) {
+          raf = 0; if (!run) return;
+          if (ms - last > 50) { last = ms; size(); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+          raf = requestAnimationFrame(frame);
+        };
+        var vis = true;
+        var go = function () { run = ready && vis && !d.hidden; if (run && !raf) raf = requestAnimationFrame(frame); };
+        new IntersectionObserver(function (e) { vis = e[0].isIntersecting; go(); }).observe(cv);
+        d.addEventListener('visibilitychange', go);
+        // começa depois do carregamento, no primeiro gesto ou em alguns segundos, para não pesar a abertura
+        var start = function () {
+          if (ready) return; ready = true; go(); setTimeout(function () { cv.classList.add('on'); }, 100);
+          ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'].forEach(function (ev) { removeEventListener(ev, start); });
+        };
+        ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'].forEach(function (ev) { addEventListener(ev, start, { passive: true, once: true }); });
+        addEventListener('load', function () { setTimeout(start, 3500); });
+      }
+    }
   }
 
   // aberto agora? (horário de Brasília)
@@ -975,8 +1095,7 @@ textarea.input { min-height: 88px; resize: vertical; }
       }
       sts.forEach(function (st) {
         var inHero = !!st.closest('.hero');
-        if (inHero && !open) return;
-        st.textContent = msg + (open ? '' : '. Você pode deixar sua mensagem no WhatsApp.');
+        st.textContent = inHero && !open ? 'Fora do horário: deixe sua mensagem' : msg + (open ? '' : '. Você pode deixar sua mensagem no WhatsApp.');
         st.hidden = false;
         if (open) st.classList.add('is-open');
       });

@@ -8,7 +8,7 @@ HTML, CSS e JS puros, sem build: a pasta publicada é `site/`.
 ```
 site/
   index.html          página inteira (CSS e JS embutidos)
-  img/                logo em WebP (três tamanhos)
+  img/                logo e imagens ilustrativas dos serviços (WebP)
   assets/fonts/       Marcellus (títulos) e Figtree (texto), licença OFL
   _headers            cabeçalhos da Netlify: segurança, cache e o noindex da prévia
   og.jpg              imagem de compartilhamento (WhatsApp, redes)
@@ -24,18 +24,17 @@ netlify.toml          pasta publicada
 relatorios/revisao/   revisão por personas (avaliações, screenshots e lista unificada)
 ```
 
-## Imagens
+## Imagens e animação
 
-A prévia não usa nenhuma imagem de piscina: as ilustrações geradas por código passavam a impressão de obra
-inventada. O topo é marinho com um brilho em CSS e os cartões de serviço têm ícone e texto.
-Quando chegarem as fotos reais das obras, da loja e da equipe:
+- Topo: água animada em WebGL (cáusticas, a luz da água em movimento), feita por código no próprio `index.html`.
+  Pausa quando sai da tela e fica parada para quem ativou "reduzir movimento" no aparelho.
+- Cartões de serviço: três renderizações de água geradas por código, marcadas como "imagem ilustrativa"
+  no texto alternativo e no rodapé. O cartão da loja usa um painel com ícone, sem foto.
+- Seções e cartões entram com um leve fade ao rolar; o "5,0" conta até a nota.
 
-- Cartões de serviço: volte com uma `<figure class="card__media">` com a foto (proporção 16:10) antes do `card__body`
-  e tire o `card__icon` (o CSS de `.card__media` continua no `index.html`, com o raio de 28 px que fecha os cantos concêntricos).
-- Galeria: vale criar uma seção entre Avaliações e Orçamento e pôr "Galeria" no menu.
-- Imagens ficam em cache por 1 ano (site/_headers): ao trocar uma foto, use um nome de arquivo novo.
-
-Para converter fotos em WebP leve (exemplo com Python/Pillow):
+Quando chegarem as fotos reais, troque as imagens dos cartões (`servico-*-700.webp` e `-1200.webp`, proporção 16:10)
+usando **nomes de arquivo novos** (as imagens ficam em cache por 1 ano em `site/_headers`), atualize `src`, `srcset` e `alt`
+e tire "(imagem ilustrativa)" e o aviso do rodapé. Com as fotos das obras vale voltar com uma galeria entre Avaliações e Orçamento.
 
 ```bash
 python3 -c "from PIL import Image; im=Image.open('foto.jpg'); im.thumbnail((1200,1200)); im.save('servico-spa-obra-1200.webp', quality=72)"
