@@ -1,0 +1,4 @@
+# Relatórios da revisão (Lighthouse, prévia em arquivo único, screenshots) não contam
+# na barra de linguagens do GitHub: ela passa a mostrar só o código do site.
+relatorios/** linguist-documentation
+relatorios/previa-pool-house.html linguist-generated
