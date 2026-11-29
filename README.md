@@ -75,13 +75,3 @@ Para gerar de novo depois de mexer no site:
 ```bash
 python3 tools/build_preview.py
 ```
-
-## Regerar as imagens
-
-```bash
-node tools/render/render.mjs
-```
-
-```bash
-python3 tools/render/export.py
-```

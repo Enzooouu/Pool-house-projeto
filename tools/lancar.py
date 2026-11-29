@@ -24,12 +24,15 @@ for f in sorted((ROOT / "site").rglob("*")):
             f.write_text(s.replace(OLD, new))
             trocados += 1
             print("domínio trocado:", f.relative_to(ROOT))
+sm = ROOT / "site" / "sitemap.xml"
+import datetime
+sm.write_text(re.sub(r"<lastmod>[^<]+</lastmod>", "<lastmod>%s</lastmod>" % datetime.date.today().isoformat(), sm.read_text()))
 if not trocados:
     print("aviso: nenhum arquivo ainda usa", OLD, "- o domínio já foi trocado antes?")
 
 hdr = ROOT / "site" / "_headers"
 s = hdr.read_text()
-s2 = s.replace("  X-Robots-Tag: noindex\n", "")
+s2 = re.sub(r"^# PRÉVIA:.*\n(# .*\n)?", "", s.replace("  X-Robots-Tag: noindex\n", ""), flags=re.M)
 if s2 != s:
     hdr.write_text(s2)
     print("noindex da prévia retirado de site/_headers")
