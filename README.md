@@ -24,23 +24,20 @@ netlify.toml          pasta publicada
 relatorios/revisao/   revisão por personas (avaliações, screenshots e lista unificada)
 ```
 
-## Imagens e animação
+## Visual, imagens e animação
 
-- Topo: água animada em WebGL (cáusticas), feita por código no próprio `index.html`. Começa depois do carregamento,
-  pausa fora da tela e fica parada para quem ativou "reduzir movimento".
-- Cartões de serviço: blocos pretos no formato exato da foto (16:10, cantos de 28 px) com a descrição da foto que vai ali.
-  Para pôr a foto real, troque o `<div class="card__media card__media--slot">` por:
+Direção "sala escura" (skill de taste, `.taste-skill/direction.json`): um campo marinho contínuo do topo ao rodapé,
+onde as coisas acesas são a água, a logo e as fotos. Sem gradientes, sombras, linhas finas ou rótulos acima dos títulos.
 
-```html
-<figure class="card__media"><img src="img/NOME-700.webp" srcset="img/NOME-700.webp 700w, img/NOME-1200.webp 1200w" sizes="(min-width: 1360px) 620px, (min-width: 700px) 46vw, 92vw" width="1200" height="750" loading="lazy" decoding="async" alt="DESCRIÇÃO DA FOTO"></figure>
-```
-
-  Use nomes de arquivo novos a cada troca (as imagens ficam em cache por 1 ano em `site/_headers`).
-- Seções e cartões entram com um leve fade ao rolar; o "5,0" conta até a nota.
-
-```bash
-python3 -c "from PIL import Image; im=Image.open('foto.jpg'); im.thumbnail((1200,1200)); im.save('servico-spa-obra-1200.webp', quality=72)"
-```
+- Topo: água animada em WebGL (cáusticas) com a logo no centro; começa depois do carregamento, pausa fora da tela
+  e fica parada para quem ativou "reduzir movimento". A logo encolhe um pouco ao rolar.
+- Fotos: blocos pretos no formato exato da foto (classe `slot`), com a descrição da foto que vai ali.
+  - Serviços: no computador, uma foto alta fica parada à esquerda e troca conforme o serviço do lado direito
+    (`data-photo` em cada `.svc__item` e o bloco `[data-stage]`); no celular cada serviço tem a sua foto 16:10.
+  - Dúvidas: uma foto alta 4:5 (interior da loja) e uma quadrada sobreposta (detalhe de equipamento).
+  Para pôr a foto real, troque o `<div class="slot ...">` por um `<img>` com as mesmas proporções e `border-radius: 28px`,
+  usando nomes de arquivo novos (as imagens ficam em cache por 1 ano em `site/_headers`).
+- Seções entram em sequência ao rolar (título, texto, foto); o "5,0" conta até a nota.
 
 ## Antes de lançar de verdade
 
