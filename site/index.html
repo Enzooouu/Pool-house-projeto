@@ -352,13 +352,17 @@ address { font-style: normal; }
 .hero__status.is-open::before { background: var(--accent); }
 .hero__status[hidden] { display: none; }
 .strip {
-  position: relative; min-height: 0;
+  position: relative; min-height: 0; container-type: inline-size;
+  --per: 1;
   overflow: hidden; cursor: grab; touch-action: pan-y;
   -webkit-user-select: none; user-select: none;
 }
 .strip.is-dragging { cursor: grabbing; }
 .strip__track { position: absolute; top: 0; bottom: 0; left: 0; display: flex; gap: 6px; width: max-content; will-change: transform; }
-.strip__item { flex: none; height: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.strip__item { flex: none; height: 100%; width: calc((100cqw - (var(--per) - 1) * 6px) / var(--per)); overflow: hidden; background: var(--surface); }
+@media (min-width: 600px) { .strip { --per: 3; } }
+@media (min-width: 1000px) { .strip { --per: 4; } }
+@media (min-width: 1280px) { .strip { --per: 6; } }
 .strip__item img { height: 100%; width: 100%; object-fit: cover; pointer-events: none; transition: transform .6s var(--ease); }
 .strip:not(.is-dragging) .strip__item:hover img { transform: scale(1.04); }
 
