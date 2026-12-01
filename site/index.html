@@ -186,7 +186,7 @@
 
   --gutter: clamp(16px, 2.4vw, 36px);
   --section: clamp(88px, 10vw, 152px);
-  --bar-h: 64px;
+  --bar-h: 70px;
 
   /* cantos concêntricos: raio externo = raio interno + padding */
   --r-in: 16px;
@@ -262,28 +262,39 @@ address { font-style: normal; }
 .btn--light:hover { background: var(--white); }
 .btn--small { --h: 44px; padding: 0 20px; }
 
-/* ---------- barra (fica no alto ao rolar; ganha fundo e logo fora do topo) ---------- */
+/* ---------- barra: cápsula que flutua no alto da página ----------
+   cantos concêntricos: cápsula 30px = botão 22px + 8px de folga */
 .bar {
-  position: sticky; top: 0; z-index: 40;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  height: var(--bar-h);
-  padding-inline: var(--gutter);
-  background: var(--bg);
-  transition: background-color .3s var(--ease);
+  position: sticky; top: 10px; z-index: 40;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  height: 60px;
+  margin: 10px var(--gutter) 0;
+  padding: 8px 8px 8px 18px;
+  border-radius: 30px;
+  background: transparent;
+  transition: background-color .35s var(--ease), box-shadow .35s var(--ease);
 }
-.bar.is-solid { background: #10273F; }
-.bar__brand { display: block; border-radius: 8px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+.bar.is-solid {
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(3, 12, 24, .22); /* taste-skill-ignore: barra fixa que flutua sobre a página */
+}
+.bar__brand { display: block; border-radius: 8px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
 .bar.is-solid .bar__brand { opacity: 1; visibility: visible; transform: none; }
-.bar__brand img { width: 72px; height: auto; }
+.bar__brand img { width: 64px; height: auto; }
 .bar__nav { display: none; }
 .bar__nav a {
-  text-decoration: none; color: var(--muted); font-size: var(--step-small);
-  padding: 10px 0;
-  transition: color .2s var(--ease);
+  display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 22px;
+  text-decoration: none; color: var(--muted); font-size: .9375rem; font-weight: 500; letter-spacing: -0.005em;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
 }
-.bar__nav a:hover { color: var(--ink); }
-.bar__cta { display: none; }
+.bar__nav a:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.bar__nav a.is-current { color: var(--ink); background: var(--surface-2); }
+.bar.is-solid .menu summary { background: var(--surface-2); }
+.menu__panel a.is-current { background: #22446A; }
+.bar__cta { display: none; justify-self: end; }
+.menu { justify-self: end; }
 .menu { position: relative; }
+@media (min-width: 768px) and (max-width: 1099px) { .bar__nav a { padding: 0 10px; font-size: var(--step-small); } }
 .menu summary {
   list-style: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 10px;
@@ -585,10 +596,9 @@ a.row--wa:hover { background: var(--accent-hover); }
 
 /* ---------- tablet ---------- */
 @media (min-width: 768px) {
-  :root { --bar-h: 76px; }
-  .bar__brand img { width: 84px; }
-  .bar__nav { margin-right: auto; }
-  .bar__nav { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+  :root { --bar-h: 70px; }
+  .bar__brand img { width: 70px; }
+  .bar__nav { display: flex; justify-self: center; gap: 2px; }
   .bar__cta { display: inline-flex; }
   .menu { display: none; }
   .hero__logo { width: 340px; }
@@ -1103,6 +1113,18 @@ a.row--wa:hover { background: var(--accent-hover); }
   var bar = d.querySelector('.bar'), heroLogo = d.querySelector('.hero__logo');
   if (bar && heroLogo && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { bar.classList.toggle('is-solid', !es[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroLogo);
+  }
+
+  // destaca no menu a seção que está na tela
+  if ('IntersectionObserver' in window) {
+    var links = d.querySelectorAll('.bar__nav a, .menu__panel a[href^="#"]');
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['servicos', 'avaliacoes', 'galeria', 'orcamento', 'duvidas', 'onde-estamos'].forEach(function (id) { var el = d.getElementById(id); if (el) so.observe(el); });
   }
 
   // WhatsApp flutuante: some quando outro botão de contato está visível ou durante a digitação
