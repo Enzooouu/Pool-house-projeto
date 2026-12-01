@@ -520,48 +520,31 @@ address { font-style: normal; }
 .acc__item[open] .acc__a { animation: accIn .35s var(--ease); }
 @keyframes accIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-/* ---------- onde estamos ---------- */
-.where { padding: var(--section) 0; }
-.where .h-section { padding-inline: var(--gutter); margin-bottom: 36px; }
-.where__grid { display: grid; gap: 32px; }
-.rows { display: grid; }
-.addr { display: grid; }
-.row {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-  min-height: 84px; padding: 14px var(--gutter);
-  font-size: var(--step-sub);
-  line-height: 1.08; letter-spacing: -0.03em; font-weight: 500;
-  text-decoration: none;
-}
-.row--tone { background: var(--surface); }
-a.row { transition: background-color .2s var(--ease), color .2s var(--ease); }
-a.row:hover { background: var(--surface-2); }
-.row .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.row--hours { display: grid; justify-content: stretch; align-content: end; gap: 4px; }
-.row--hours span { display: block; color: var(--muted); }
-.row--hours span.is-today { color: var(--ink); }
-.row--hours span.is-today::after { content: " (hoje)"; color: var(--accent); }
-html:not(.js) .row--hours span { color: var(--ink); }
-.row--status { justify-content: flex-start; align-items: center; gap: .4em; color: var(--muted); }
-.row--status::before { content: ""; flex: none; width: .36em; height: .36em; border-radius: 50%; background: currentColor; }
-.row--status.is-open { color: var(--ink); }
-.row--status.is-open::before { background: var(--accent); }
-.row--status[hidden] { display: none; }
-.row--wa { background: var(--accent); color: var(--accent-ink); }
-a.row--wa:hover { background: var(--accent-hover); }
-.map {
-  margin-inline: var(--gutter);
-  background: var(--surface);
-  border-radius: var(--r-out);
-  padding: var(--pad);
-  display: grid; gap: var(--pad);
-}
+/* ---------- onde estamos: título, dados em tamanho de texto, uma ação principal ---------- */
+.where { padding: var(--section) var(--gutter); display: grid; gap: 40px; }
+.where__info { display: grid; gap: 28px; align-content: start; }
+.where__status { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: var(--step-small); font-weight: 500; }
+.where__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.where__status.is-open { color: var(--ink); }
+.where__status.is-open::before { background: #4ADE80; }
+.where__status[hidden] { display: none; }
+.where__list { display: grid; gap: 0; margin: 0; }
+.where__item { display: grid; gap: 4px; padding: 18px 0; }
+.where__item + .where__item { border-top: 1px solid rgba(169, 187, 205, .16); } /* taste-skill-ignore: separador de lista de dados */
+.where__item dt { font-size: var(--step-small); color: var(--muted); }
+.where__item dd { margin: 0; font-size: var(--step-lead); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
+.where__item dd a { text-decoration: none; }
+.where__item dd a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.where__hours { display: grid; gap: 2px; }
+.where__hours span { color: var(--muted); font-size: var(--step-body); font-weight: 400; }
+.where__hours span.is-today { color: var(--ink); font-size: var(--step-lead); font-weight: 500; order: -1; }
+html:not(.js) .where__hours span { color: var(--ink); }
+.where__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(169, 187, 205, .35); } /* taste-skill-ignore: contorno de botão secundário */
+.btn--ghost:hover { background: var(--surface); }
+.map { background: var(--surface); border-radius: var(--r-out); padding: var(--pad); }
 .map__frame { border-radius: var(--r-in); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); }
 .map__frame iframe { width: 100%; height: 100%; border: 0; }
-.map__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); }
-.map .btn { border-radius: var(--r-in); width: 100%; }
-.btn--call { background: var(--surface-2); color: var(--ink); }
-.btn--call:hover { background: #22446A; }
 
 /* ---------- rodapé ---------- */
 .foot {
@@ -672,8 +655,6 @@ a.row--wa:hover { background: var(--accent-hover); }
   .faq__intro { grid-column: 1 / 5; position: sticky; top: calc(var(--bar-h) + 24px); }
   .acc { grid-column: 6 / 13; }
 
-  .row { min-height: 112px; }
-  .map__frame { aspect-ratio: 16 / 9; }
 
   .foot { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 48px; padding-bottom: 48px; }
   .foot__logo { grid-column: 1 / 4; width: 240px; }
@@ -692,11 +673,10 @@ a.row--wa:hover { background: var(--accent-hover); }
   .quote__intro { grid-column: 1 / 5; grid-row: 1; }
   .quote__side { grid-column: 1 / 5; grid-row: 2; position: sticky; top: calc(var(--bar-h) + 16px); }
   .quote__opts { grid-column: 6 / 13; grid-row: 1 / span 2; }
-  .where__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding-right: var(--gutter); }
-  .rows { grid-column: 1 / 9; }
-  .row { padding-inline: var(--gutter) 28px; border-radius: 0 var(--r-in) var(--r-in) 0; }
-  .map { grid-column: 9 / 13; margin: 0; align-self: start; position: sticky; top: 24px; }
-  .map__frame { aspect-ratio: 4 / 5; }
+  .where { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
+  .where__info { grid-column: 1 / 6; }
+  .map { grid-column: 7 / 13; }
+  .map__frame { aspect-ratio: 5 / 4; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1041,30 +1021,39 @@ a.row--wa:hover { background: var(--accent-hover); }
   </section>
 
   <section class="where dark" id="onde-estamos" aria-labelledby="onde-titulo">
-    <h2 class="h-section rv" id="onde-titulo">Onde estamos</h2>
-    <div class="where__grid">
-      <div class="rows">
-        <p class="row row--tone rv">Pool House</p>
-        <address class="addr">
-          <a class="row rv" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Av. Cap. Manoel Prata, 1009<span class="sep"> - </span></a>
-          <a class="row row--tone rv" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener" tabindex="-1">São Benedito, Uberaba - MG, 38022-120</a>
-        </address>
-        <div class="row row--hours rv">
-          <span data-dia="util">Seg a sex, 8h às 18h</span>
-          <span data-dia="sab">Sábado, 8h às 12h</span>
-          <span data-dia="dom">Domingo, fechado</span>
+    <div class="where__info">
+      <h2 class="h-section rv" id="onde-titulo">Onde estamos</h2>
+      <p class="where__status rv" data-status role="status" hidden></p>
+      <dl class="where__list rv" style="--d:1">
+        <div class="where__item">
+          <dt>Endereço</dt>
+          <dd><address><span class="nw">Av. Cap. Manoel Prata, 1009</span> - <span class="nw">São Benedito,</span> <span class="nw">Uberaba - MG,</span> <span class="nw">38022-120</span></address></dd>
         </div>
-        <p class="row row--status row--tone rv" data-status role="status" hidden></p>
-        <a class="row row--wa rv" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><span>WhatsApp (34) 99181-0005</span></a>
+        <div class="where__item">
+          <dt>Horário</dt>
+          <dd class="where__hours">
+            <span data-dia="util">Segunda a sexta, 8h às 18h</span>
+            <span data-dia="sab">Sábado, 8h às 12h</span>
+            <span data-dia="dom">Domingo, fechado</span>
+          </dd>
+        </div>
+        <div class="where__item">
+          <dt>WhatsApp e telefone</dt>
+          <dd><a href="https://wa.me/5534991810005" target="_blank" rel="noopener">(34) 99181-0005</a></dd>
+        </div>
+      </dl>
+      <div class="where__actions rv" style="--d:2">
+        <a class="btn btn--primary row--wa" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn btn--ghost" href="tel:+5534991810005">Ligar</a>
       </div>
-      <div class="map rv">
-        <div class="map__frame">
-          <iframe title="Mapa do Google com a localização da Pool House em Uberaba" src="https://www.google.com/maps?q=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <div class="map__actions">
-          <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Como chegar</a>
-          <a class="btn btn--call" href="tel:+5534991810005">Ligar</a>
-        </div>
+    </div>
+    <div class="map rv">
+      <div class="map__frame">
+        <iframe title="Mapa do Google com a localização da Pool House em Uberaba" src="https://www.google.com/maps?q=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
   </section>
