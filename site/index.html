@@ -199,7 +199,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 16px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 12px); }
 body {
   margin: 0;
   overflow-x: clip;
@@ -262,13 +262,19 @@ address { font-style: normal; }
 .btn--light:hover { background: var(--white); }
 .btn--small { --h: 44px; padding: 0 20px; }
 
-/* ---------- barra ---------- */
+/* ---------- barra (fica no alto ao rolar; ganha fundo e logo fora do topo) ---------- */
 .bar {
-  position: relative; z-index: 20;
-  display: flex; align-items: center; justify-content: flex-end; gap: 24px;
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
   height: var(--bar-h);
   padding-inline: var(--gutter);
+  background: var(--bg);
+  transition: background-color .3s var(--ease);
 }
+.bar.is-solid { background: #10273F; }
+.bar__brand { display: block; border-radius: 8px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s; }
+.bar.is-solid .bar__brand { opacity: 1; visibility: visible; transform: none; }
+.bar__brand img { width: 72px; height: auto; }
 .bar__nav { display: none; }
 .bar__nav a {
   text-decoration: none; color: var(--muted); font-size: var(--step-small);
@@ -407,37 +413,43 @@ address { font-style: normal; }
 .g5 { width: 84%; justify-self: end; }
 .g6 { width: 100%; }
 
-/* ---------- orçamento ---------- */
-.quote { padding: var(--section) var(--gutter); }
+/* ---------- como funciona + orçamento ---------- */
+.quote { padding: var(--section) var(--gutter); display: grid; gap: clamp(56px, 7vw, 96px); }
+.steps-wrap { display: grid; gap: 36px; }
+.steps-wrap .h-section { max-width: 16ch; }
+.steps { display: grid; gap: 12px; }
+.step { background: var(--surface); border-radius: var(--r-out); padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
+.step h3 { font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.step p { color: var(--muted); }
 .quote__card {
   --btn-h: 60px;
   background: var(--silver); color: var(--field-ink);
   border-radius: calc(var(--btn-h) / 2 + var(--pad));
-  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) var(--pad);
+  padding: clamp(28px, 4vw, 48px) clamp(18px, 4vw, 48px) var(--pad);
   display: grid; gap: 28px;
 }
-.quote__card .h-section { max-width: 12ch; }
-.quote__sentence { font-size: var(--step-lead); line-height: 1.6; letter-spacing: -0.015em; font-weight: 500; max-width: 34ch; }
-.pick { position: relative; display: inline-block; vertical-align: baseline; }
-.pick select {
-  appearance: none; -webkit-appearance: none;
-  font: inherit; letter-spacing: inherit; color: var(--field-ink);
-  background: var(--silver-2);
-  border: 0; border-radius: 999px;
-  padding: .02em 1.35em .06em .55em;
-  line-height: 1.25; cursor: pointer; max-width: 100%;
-  transition: background-color .2s var(--ease);
+.quote__intro { display: grid; gap: 12px; }
+.quote__intro .h-section { max-width: 12ch; }
+.quote__intro p { max-width: 34ch; }
+.quote__opts { display: grid; gap: 26px; }
+.chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips legend { font-size: var(--step-small); font-weight: 600; margin-bottom: 10px; padding: 0; }
+.chips legend em, .field em { font-style: normal; font-weight: 400; color: var(--field-muted); }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips span {
+  display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; align-items: center;
+  padding: 0 18px; border-radius: 22px; background: var(--silver-2); cursor: pointer;
+  font-weight: 500; transition: background-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
 }
-.pick select:hover { background: #F1F4F7; }
-.pick::after {
-  content: ""; position: absolute; right: .55em; top: 50%;
-  width: .32em; height: .32em; margin-top: -.24em;
-  border-right: .09em solid currentColor; border-bottom: .09em solid currentColor;
-  transform: rotate(45deg); pointer-events: none;
-}
+.chips span:hover { background: #F1F4F7; }
+.chips small { font-size: var(--step-small); color: var(--field-muted); font-weight: 400; }
+.chips input:checked + span { background: var(--field-ink); color: var(--ink); }
+.chips input:checked + span small { color: var(--muted); }
+.chips input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.chips label:active span { transform: scale(.97); }
 .quote__fields { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; font-size: var(--step-small); font-weight: 600; }
-.field em { font-style: normal; font-weight: 400; color: var(--field-muted); }
 .field input, .field textarea {
   font: 400 var(--step-body)/1.4 var(--font); color: var(--field-ink);
   background: var(--silver-2); border: 2px solid transparent; border-radius: var(--r-in);
@@ -446,15 +458,12 @@ address { font-style: normal; }
 }
 .field input::placeholder, .field textarea::placeholder { color: #5D6E82; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #F4F6F9; }
-.quote__preview {
-  background: var(--white); border-radius: var(--r-out); padding: 16px 18px;
-  display: grid; gap: 6px;
-}
+.quote__side { display: grid; gap: 12px; align-content: start; }
+.quote__preview { background: var(--white); border-radius: var(--r-out); padding: 16px 18px; display: grid; gap: 6px; }
 .quote__preview-label { font-size: var(--step-small); font-weight: 600; color: var(--field-muted); }
 .quote__preview p { white-space: pre-line; line-height: 1.45; }
-.quote__foot { display: grid; gap: 16px; align-items: center; }
-.quote__foot p { font-size: var(--step-small); color: var(--field-muted); padding-left: 12px; }
-.quote__foot .btn { width: 100%; }
+.quote__side .btn { width: 100%; }
+.quote__hint { font-size: var(--step-small); color: var(--field-muted); padding-inline: 12px; }
 
 /* ---------- dúvidas ---------- */
 .faq { padding: var(--section) var(--gutter); }
@@ -503,7 +512,10 @@ a.row--wa:hover { background: var(--accent-hover); }
 }
 .map__frame { border-radius: var(--r-in); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); }
 .map__frame iframe { width: 100%; height: 100%; border: 0; }
+.map__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); }
 .map .btn { border-radius: var(--r-in); width: 100%; }
+.btn--call { background: var(--surface-2); color: var(--ink); }
+.btn--call:hover { background: #22446A; }
 
 /* ---------- rodapé ---------- */
 .foot {
@@ -574,7 +586,8 @@ a.row--wa:hover { background: var(--accent-hover); }
 /* ---------- tablet ---------- */
 @media (min-width: 768px) {
   :root { --bar-h: 76px; }
-  .bar { justify-content: space-between; }
+  .bar__brand img { width: 84px; }
+  .bar__nav { margin-right: auto; }
   .bar__nav { display: flex; gap: clamp(16px, 2.2vw, 32px); }
   .bar__cta { display: inline-flex; }
   .menu { display: none; }
@@ -611,14 +624,9 @@ a.row--wa:hover { background: var(--accent-hover); }
   .g5 { grid-column: 8 / 13; grid-row: 3; margin-top: 8vh; }
   .g6 { grid-column: 1 / 7; grid-row: 3; margin-top: 20vh; }
 
-  .quote__card { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 40px; }
-  .quote__card .h-section { grid-column: 1 / 6; }
-  .quote__sentence { grid-column: 6 / 13; }
-  .quote__fields { grid-column: 1 / 8; grid-template-columns: 1fr 1fr; align-content: start; }
   .field--wide { grid-column: 1 / -1; }
-  .quote__preview { grid-column: 8 / 13; align-self: start; }
-  .quote__foot { grid-column: 1 / 13; grid-template-columns: 1fr auto; }
-  .quote__foot .btn { width: auto; padding: 0 32px; }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .quote__fields { grid-template-columns: 1fr 1fr; }
 
   .faq__list { gap: 72px; }
   .faq__row { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: baseline; }
@@ -649,6 +657,10 @@ a.row--wa:hover { background: var(--accent-hover); }
   .hero__actions .btn { width: auto; }
   .hero__media { grid-column: 7 / 13; aspect-ratio: auto; height: min(calc(100svh - var(--bar-h) - 56px), 800px); min-height: 520px; }
 
+  .quote__card { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
+  .quote__intro { grid-column: 1 / 5; grid-row: 1; }
+  .quote__side { grid-column: 1 / 5; grid-row: 2; position: sticky; top: calc(var(--bar-h) + 16px); }
+  .quote__opts { grid-column: 6 / 13; grid-row: 1 / span 2; }
   .where__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding-right: var(--gutter); }
   .rows { grid-column: 1 / 9; }
   .row { padding-inline: var(--gutter) 28px; border-radius: 0 var(--r-in) var(--r-in) 0; }
@@ -669,10 +681,12 @@ a.row--wa:hover { background: var(--accent-hover); }
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="bar">
+  <a class="bar__brand" href="#topo" aria-label="Pool House, voltar ao início"><img src="img/logo-pool-house-320.webp" width="320" height="206" alt="" decoding="async"></a>
   <nav class="bar__nav" aria-label="Seções">
     <a href="#servicos">Serviços</a>
     <a href="#avaliacoes">Avaliações</a>
     <a href="#galeria">Galeria</a>
+    <a href="#orcamento">Orçamento</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#onde-estamos">Onde estamos</a>
   </nav>
@@ -683,6 +697,7 @@ a.row--wa:hover { background: var(--accent-hover); }
       <a href="#servicos">Serviços</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#galeria">Galeria</a>
+      <a href="#orcamento">Orçamento</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#onde-estamos">Onde estamos</a>
       <a class="btn btn--primary" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
@@ -728,7 +743,7 @@ a.row--wa:hover { background: var(--accent-hover); }
         </figure>
         <div class="sheet__body">
           <p>Piscinas e SPA de alto padrão, com equipamentos de qualidade e uma equipe capacitada do começo ao fim.</p>
-          <a class="btn btn--ink" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20piscina%20ou%20SPA." target="_blank" rel="noopener">Orçamento de piscina ou SPA</a>
+          <a class="btn btn--ink" data-orcar="piscina" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20piscina%20ou%20SPA." target="_blank" rel="noopener">Orçamento de piscina ou SPA</a>
         </div>
       </article>
       <article class="sheet sheet--2" aria-labelledby="s2">
@@ -738,7 +753,7 @@ a.row--wa:hover { background: var(--accent-hover); }
         </figure>
         <div class="sheet__body">
           <p>Automação para a sua piscina funcionar com mais conforto e menos preocupação no dia a dia.</p>
-          <a class="btn btn--primary" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20automa%C3%A7%C3%A3o%20de%20piscina." target="_blank" rel="noopener">Orçamento de automação</a>
+          <a class="btn btn--primary" data-orcar="automação de piscina" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20de%20automa%C3%A7%C3%A3o%20de%20piscina." target="_blank" rel="noopener">Orçamento de automação</a>
         </div>
       </article>
       <article class="sheet sheet--3" aria-labelledby="s3">
@@ -748,7 +763,7 @@ a.row--wa:hover { background: var(--accent-hover); }
         </figure>
         <div class="sheet__body">
           <p>Manutenção e assistência técnica com pontualidade, responsabilidade e o pós-venda que nossos clientes elogiam.</p>
-          <a class="btn btn--light" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20preciso%20de%20manuten%C3%A7%C3%A3o%20ou%20assist%C3%AAncia%20t%C3%A9cnica%20para%20a%20minha%20piscina." target="_blank" rel="noopener">Pedir manutenção</a>
+          <a class="btn btn--light" data-orcar="manutenção de piscina" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20preciso%20de%20manuten%C3%A7%C3%A3o%20ou%20assist%C3%AAncia%20t%C3%A9cnica%20para%20a%20minha%20piscina." target="_blank" rel="noopener">Pedir manutenção</a>
         </div>
       </article>
     </div>
@@ -757,7 +772,7 @@ a.row--wa:hover { background: var(--accent-hover); }
   <section class="proof dark" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
     <h2 class="proof__title rv" id="avaliacoes-titulo">
       <span class="proof__num">5,0</span>
-      <span class="proof__cap">de nota no Google
+      <span class="proof__cap"><span>de nota no Google</span>
         <span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
       </span>
     </h2>
@@ -815,40 +830,62 @@ a.row--wa:hover { background: var(--accent-hover); }
   </section>
 
   <section class="quote dark" id="orcamento" aria-labelledby="orcamento-titulo">
-    <form class="quote__card rv" action="https://wa.me/5534991810005" method="get" target="_blank" data-quote>
-      <h2 class="h-section" id="orcamento-titulo">Peça seu orçamento</h2>
-      <p class="quote__sentence">
-        Olá, Pool House! Quero um orçamento de
-        <span class="pick"><label class="vh" for="q-servico">Serviço</label><select id="q-servico">
-          <option value="piscina">piscina</option>
-          <option value="SPA">SPA</option>
-          <option value="automação de piscina">automação</option>
-          <option value="manutenção de piscina">manutenção</option>
-          <option value="assistência técnica">assistência técnica</option>
-        </select></span>
-        para
-        <span class="pick"><label class="vh" for="q-situacao">Situação</label><select id="q-situacao">
-          <option value="um projeto novo">um projeto novo</option>
-          <option value="uma piscina que já tenho">a piscina que já tenho</option>
-          <option value="um SPA que já tenho">o SPA que já tenho</option>
-        </select></span>.
-      </p>
-      <div class="quote__fields">
-        <label class="field"><span>Seu nome</span><input id="q-nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Ana"></label>
-        <label class="field"><span>Bairro ou cidade</span><input id="q-bairro" type="text" autocomplete="address-level3" maxlength="60" placeholder="Ex.: Mercês, Uberaba"></label>
-        <label class="field field--wide"><span>Algo mais que a gente deva saber? <em>(opcional)</em></span><textarea id="q-info" rows="2" maxlength="300" placeholder="Ex.: a piscina tem 8 x 4 m, prefiro visita de manhã"></textarea></label>
+    <span id="como-funciona"></span>
+    <div class="steps-wrap">
+      <h2 class="h-section rv" id="como-titulo">Do primeiro contato ao pós-venda</h2>
+      <!-- CONFIRMAR COM O DONO: etapas descritas de forma geral, a partir do que a empresa e os clientes contam. -->
+      <ol class="steps">
+        <li class="step rv"><h3>Você chama no WhatsApp</h3><p>Conte o que precisa e, se puder, mande fotos e medidas da área ou da piscina.</p></li>
+        <li class="step rv" style="--d:1"><h3>Orçamento e prazo</h3><p>A equipe entende o serviço e passa o orçamento com o prazo de cada etapa.</p></li>
+        <li class="step rv" style="--d:2"><h3>Execução</h3><p>Equipe capacitada, equipamentos de qualidade e pontualidade no combinado.</p></li>
+        <li class="step rv" style="--d:3"><h3>Pós-venda</h3><p>Depois da entrega, a Pool House continua por perto com manutenção e assistência técnica.</p></li>
+      </ol>
+    </div>
+    <form class="quote__card rv" id="q-form" action="https://wa.me/5534991810005" method="get" target="_blank" data-quote>
+      <div class="quote__intro">
+        <h2 class="h-section" id="orcamento-titulo">Peça seu orçamento</h2>
+        <p>Marque o que souber. Nada vem marcado: a mensagem leva só o que você escolher.</p>
       </div>
-      <div class="quote__preview" aria-live="polite">
-        <span class="quote__preview-label">Sua mensagem</span>
-        <p data-preview>Olá, Pool House! Vim pelo site e quero pedir um orçamento.</p>
+      <div class="quote__opts">
+        <fieldset class="chips">
+          <legend>O que você precisa?</legend>
+          <label><input type="radio" name="servico" value="piscina" form="q-nada"><span>Piscina</span></label>
+          <label><input type="radio" name="servico" value="SPA" form="q-nada"><span>SPA</span></label>
+          <label><input type="radio" name="servico" value="automação de piscina" form="q-nada"><span>Automação</span></label>
+          <label><input type="radio" name="servico" value="manutenção de piscina" form="q-nada"><span>Manutenção</span></label>
+          <label><input type="radio" name="servico" value="assistência técnica" form="q-nada"><span>Assistência técnica</span></label>
+          <label><input type="radio" name="servico" value="" form="q-nada"><span>Ainda não sei</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <legend>Para quê?</legend>
+          <label><input type="radio" name="situacao" value="um projeto novo" form="q-nada"><span>Projeto novo</span></label>
+          <label><input type="radio" name="situacao" value="a piscina que já tenho" form="q-nada"><span>Piscina que já tenho</span></label>
+          <label><input type="radio" name="situacao" value="o SPA que já tenho" form="q-nada"><span>SPA que já tenho</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <legend>Tamanho aproximado <em>(opcional)</em></legend>
+          <label><input type="radio" name="tamanho" value="pequena (até 4 x 2 m)" form="q-nada"><span>Pequena <small>até 4 x 2 m</small></span></label>
+          <label><input type="radio" name="tamanho" value="média (até 6 x 3 m)" form="q-nada"><span>Média <small>até 6 x 3 m</small></span></label>
+          <label><input type="radio" name="tamanho" value="grande (mais de 6 x 3 m)" form="q-nada"><span>Grande <small>mais de 6 x 3 m</small></span></label>
+          <label><input type="radio" name="tamanho" value="" form="q-nada"><span>Não sei</span></label>
+        </fieldset>
+        <div class="quote__fields">
+          <label class="field"><span>Seu nome <em>(opcional)</em></span><input id="q-nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Ana" form="q-nada"></label>
+          <label class="field"><span>Bairro ou cidade <em>(opcional)</em></span><input id="q-bairro" type="text" autocomplete="address-level3" maxlength="60" placeholder="Ex.: Mercês, Uberaba" form="q-nada"></label>
+          <label class="field field--wide"><span>Algo mais que a gente deva saber? <em>(opcional)</em></span><textarea id="q-info" rows="2" maxlength="300" placeholder="Ex.: prefiro visita de manhã" form="q-nada"></textarea></label>
+        </div>
       </div>
-      <input type="hidden" name="text" value="Olá, Pool House! Vim pelo site e quero pedir um orçamento.">
-      <div class="quote__foot">
-        <p>A mensagem abre pronta no WhatsApp. Você revisa antes de enviar.</p>
+      <div class="quote__side">
+        <div class="quote__preview" aria-live="polite">
+          <span class="quote__preview-label">Sua mensagem</span>
+          <p data-preview>Olá, Pool House! Vim pelo site e quero pedir um orçamento.</p>
+        </div>
+        <input type="hidden" name="text" value="Olá, Pool House! Vim pelo site e quero pedir um orçamento.">
         <button class="btn btn--primary" type="submit">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>
           Enviar no WhatsApp
         </button>
+        <p class="quote__hint">Abre o WhatsApp com a mensagem pronta. Você revisa antes de enviar.</p>
       </div>
     </form>
   </section>
@@ -904,7 +941,10 @@ a.row--wa:hover { background: var(--accent-hover); }
         <div class="map__frame">
           <iframe title="Mapa do Google com a localização da Pool House em Uberaba" src="https://www.google.com/maps?q=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-        <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Como chegar</a>
+        <div class="map__actions">
+          <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn--call" href="tel:+5534991810005">Ligar</a>
+        </div>
       </div>
     </div>
   </section>
@@ -920,6 +960,7 @@ a.row--wa:hover { background: var(--accent-hover); }
     <div>
       <p class="foot__label">WhatsApp</p>
       <p><a href="https://wa.me/5534991810005" target="_blank" rel="noopener">(34) 99181-0005</a></p>
+      <p><a href="tel:+5534991810005">Ligar</a></p>
     </div>
     <div>
       <p class="foot__label">Horário</p>
@@ -965,7 +1006,7 @@ a.row--wa:hover { background: var(--accent-hover); }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // títulos: cada palavra entra separada
-  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .faq__head, .faq__q, .sheet__name, .proof__title, .q p').forEach(function (el) {
+  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .faq__head, .faq__q, .proof__title, .q p, .step h3').forEach(function (el) {
     var n = 0, walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
@@ -1000,12 +1041,11 @@ a.row--wa:hover { background: var(--accent-hover); }
   // elogios: uma palavra acesa por vez
   var cycle = d.querySelector('[data-cycle]');
   if (cycle && !reduce) {
-    var words = cycle.querySelectorAll('.w'), i = 0;
-    setInterval(function () {
-      words[i].classList.remove('lit');
-      i = (i + 1) % words.length;
-      words[i].classList.add('lit');
-    }, 2000);
+    var words = cycle.querySelectorAll('.w'), i = 0, timer = null;
+    var step = function () { words[i].classList.remove('lit'); i = (i + 1) % words.length; words[i].classList.add('lit'); };
+    var run = function (on) { if (on && !timer) timer = setInterval(step, 2000); if (!on && timer) { clearInterval(timer); timer = null; } };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { run(es[0].isIntersecting); }).observe(cycle);
+    else run(true);
   }
 
   // aberto agora? (horário de Brasília)
@@ -1025,7 +1065,7 @@ a.row--wa:hover { background: var(--accent-hover); }
         var next = (day + 1) % 7; if (next === 0) next = 1;
         msg = 'Fechado. Abre ' + (next === (day + 1) % 7 ? 'amanhã' : names[next]) + ' às 8h';
       }
-      sts.forEach(function (st) { st.textContent = msg; st.hidden = false; if (open) st.classList.add('is-open'); });
+      sts.forEach(function (st) { st.textContent = msg + (!open && st.classList.contains('hero__status') ? '. Pode mandar mensagem no WhatsApp.' : ''); st.hidden = false; if (open) st.classList.add('is-open'); });
       // marca o dia de hoje no horário
       var today = day === 0 ? 'dom' : day === 6 ? 'sab' : 'util';
       var hoje = d.querySelector('[data-dia="' + today + '"]');
@@ -1033,24 +1073,36 @@ a.row--wa:hover { background: var(--accent-hover); }
     } catch (e) {}
   }
 
-  // orçamento: a frase vira a mensagem do WhatsApp
+  // orçamento: só entra na mensagem o que a pessoa marcou
   var form = d.querySelector('[data-quote]');
   if (form) {
-    var s1 = form.querySelector('#q-servico'), s2 = form.querySelector('#q-situacao'), txt = form.querySelector('input[name="text"]');
-    var nome = form.querySelector('#q-nome'), bairro = form.querySelector('#q-bairro'), info = form.querySelector('#q-info'), prev = form.querySelector('[data-preview]');
+    var txt = form.querySelector('input[name="text"]'), prev = form.querySelector('[data-preview]');
+    var val = function (n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
+    var get = function (id) { return form.querySelector('#' + id).value.trim(); };
     var sync = function () {
-      var serv = s1.value, sit = s2.value;
-      if (serv === 'SPA' && sit === 'uma piscina que já tenho') sit = 'um SPA que já tenho';
-      if (serv === 'piscina' && sit === 'um SPA que já tenho') sit = 'uma piscina que já tenho';
-      var msg = 'Olá, Pool House!' + (nome.value.trim() ? ' Sou ' + nome.value.trim() + '.' : '') +
-        ' Vim pelo site e quero um orçamento de ' + serv + ' para ' + sit + '.';
-      if (bairro.value.trim()) msg += '\nLocal: ' + bairro.value.trim() + '.';
-      if (info.value.trim()) msg += '\n' + info.value.trim();
+      var serv = val('servico'), sit = val('situacao'), tam = val('tamanho'), nome = get('q-nome'), lugar = get('q-bairro'), info = get('q-info');
+      var msg = 'Olá, Pool House!' + (nome ? ' Sou ' + nome + '.' : '') + ' Vim pelo site e quero ' + (serv ? 'um orçamento de ' + serv : 'pedir um orçamento') + (sit ? ' para ' + sit : '') + '.';
+      if (tam) msg += '\nTamanho aproximado: ' + tam + '.';
+      if (lugar) msg += '\nLocal: ' + lugar + '.';
+      if (info) msg += '\n' + info;
       txt.value = msg; prev.textContent = msg;
     };
-    [s1, s2].forEach(function (el) { el.addEventListener('change', sync); });
-    [nome, bairro, info].forEach(function (el) { el.addEventListener('input', sync); });
-    sync();
+    d.addEventListener('change', function (e) { if (form.contains(e.target)) sync(); }); d.addEventListener('input', function (e) { if (form.contains(e.target)) sync(); }); sync();
+    // atalhos dos cartões de serviço: já marcam a opção no orçamento
+    d.querySelectorAll('[data-orcar]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var r = form.querySelector('input[name="servico"][value="' + a.getAttribute('data-orcar') + '"]');
+        if (!r) return; e.preventDefault(); r.checked = true; sync();
+        d.getElementById('orcamento').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+        setTimeout(function () { r.focus({ preventScroll: true }); }, 600);
+      });
+    });
+  }
+
+  // cabeçalho: ganha fundo e logo quando a logo grande sai da tela
+  var bar = d.querySelector('.bar'), heroLogo = d.querySelector('.hero__logo');
+  if (bar && heroLogo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle('is-solid', !es[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroLogo);
   }
 
   // WhatsApp flutuante: some quando outro botão de contato está visível ou durante a digitação
@@ -1061,7 +1113,7 @@ a.row--wa:hover { background: var(--accent-hover); }
     var fo = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); upd();
     }, { threshold: 0.6 });
-    d.querySelectorAll('.hero__actions .btn, .row--wa, .quote__foot .btn').forEach(function (el) { fo.observe(el); });
+    d.querySelectorAll('.hero__actions .btn, .row--wa, .quote__side .btn, .bar__cta').forEach(function (el) { fo.observe(el); });
     d.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) { typing = true; upd(); } });
     d.addEventListener('focusout', function () { typing = false; upd(); });
   }
