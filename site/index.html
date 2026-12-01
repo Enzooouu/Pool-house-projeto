@@ -395,20 +395,35 @@ address { font-style: normal; }
 .sheet__body .btn { justify-self: start; }
 
 /* ---------- avaliações ---------- */
-.proof { padding: var(--section) var(--gutter); display: grid; gap: 48px; }
-.proof__title { display: grid; gap: 14px; }
-.proof__num { display: block; font-size: clamp(6rem, 3rem + 16vw, 15rem); font-weight: 600; line-height: .82; letter-spacing: -0.06em; }
-.proof__cap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; }
-.proof .stars svg { width: 22px; height: 22px; }
-.proof__sentence { font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; max-width: 40ch; text-wrap: pretty; }
-.proof__sentence .w { color: #8DA0B6; transition: color .4s var(--ease); }
-.proof__sentence .w.lit { color: var(--ink); }
-.quotes { display: grid; gap: 36px; }
-.q { display: grid; gap: 14px; align-content: start; }
-.q p { font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; text-wrap: pretty; }
-.q .q__by { font-size: var(--step-small); letter-spacing: 0; font-weight: 400; color: var(--muted); }
-.proof__note { font-size: var(--step-small); color: var(--muted); max-width: 72ch; }
-.proof__note a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.proof { padding: var(--section) 0; display: grid; gap: 40px; overflow: clip; }
+.proof__score, .proof__body { padding-inline: var(--gutter); }
+.proof__score { display: grid; justify-items: start; align-content: start; gap: 22px; }
+.proof__num { display: block; font-size: clamp(6.5rem, 3rem + 14vw, 13rem); font-weight: 400; line-height: .8; letter-spacing: -0.05em; }
+.proof__score .stars { gap: 10px; }
+.proof__score .stars svg { width: clamp(30px, 3vw, 44px); height: clamp(30px, 3vw, 44px); }
+.proof__body { display: grid; gap: 26px; align-content: start; }
+.proof__title { font-weight: 400; letter-spacing: -0.025em; }
+.proof__text { font-size: var(--step-lead); line-height: 1.45; max-width: 38ch; color: var(--muted); }
+.proof__text strong { color: var(--ink); font-weight: 600; }
+.proof__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.proof__link { color: var(--accent); font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 2px; padding: 10px 0; }
+.proof__link:hover { color: var(--accent-hover); }
+.proof__list { display: grid; gap: 12px; }
+.proof__list li { position: relative; padding-left: 22px; color: var(--muted); font-size: var(--step-body); }
+.proof__list li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.proof__list strong { color: var(--ink); font-weight: 600; }
+.reviews { overflow: hidden; padding-block: 8px; }
+.reviews__track { display: flex; gap: 16px; width: max-content; padding-inline: var(--gutter); }
+.reviews.is-live .reviews__track { animation: marquee 60s linear infinite; }
+.reviews:hover .reviews__track, .reviews:focus-within .reviews__track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+.rcard { width: min(82vw, 380px); flex: none; background: var(--white); color: var(--field-ink); border-radius: var(--r-out); padding: 22px 22px 26px; display: grid; gap: 14px; align-content: start; }
+.rcard__head { display: flex; align-items: center; gap: 14px; }
+.rcard__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--field); color: var(--blue); }
+.rcard__icon svg { width: 18px; height: 18px; }
+.rcard h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.rcard__tag { font-size: var(--step-small); color: var(--field-muted); }
+.rcard > p { color: var(--field-muted); line-height: 1.55; }
 
 /* ---------- galeria ---------- */
 .gallery { padding: var(--section) var(--gutter); }
@@ -616,11 +631,10 @@ a.row--wa:hover { background: var(--accent-hover); }
   .sheet__body p { font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.012em; max-width: 30ch; }
   .sheet__media { grid-column: 7 / 13; grid-row: 2; aspect-ratio: 16 / 10; }
 
-  .proof { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 64px; }
-  .proof__title { grid-column: 1 / 6; }
-  .proof__sentence { grid-column: 6 / 13; align-self: end; }
-  .quotes { grid-column: 1 / 13; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
-  .proof__note { grid-column: 1 / 13; }
+  .proof { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; row-gap: 72px; }
+  .proof__score { justify-items: center; padding-right: 0; }
+  .proof__body { padding-left: 0; }
+  .reviews { grid-column: 1 / -1; }
 
   .gallery__head { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
   .gallery__head .h-section { grid-column: 1 / 7; }
@@ -683,6 +697,8 @@ a.row--wa:hover { background: var(--accent-hover); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .rv, .js .split .wd { opacity: 1; transform: none; }
   .js .ri img { clip-path: none; transform: none; }
+  .reviews { overflow-x: auto; }
+  .reviews .reviews__track { animation: none !important; }
 }
 </style>
 </head>
@@ -780,29 +796,84 @@ a.row--wa:hover { background: var(--accent-hover); }
   </section>
 
   <section class="proof dark" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
-    <h2 class="proof__title rv" id="avaliacoes-titulo">
+    <div class="proof__score rv" aria-hidden="true">
       <span class="proof__num">5,0</span>
-      <span class="proof__cap"><span>de nota no Google</span>
-        <span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
-      </span>
-    </h2>
-    <p class="proof__sentence rv" style="--d:1" data-cycle>Os clientes destacam <span class="w lit">atendimento humanizado</span>, <span class="w">pontualidade</span>, <span class="w">responsabilidade</span>, <span class="w">equipe capacitada</span>, <span class="w">equipamentos de qualidade</span>, <span class="w">pós-venda</span> e <span class="w">preço justo</span>.</p>
-    <!-- TROCAR: se quiser, use frases literais das avaliações do Google no lugar destes resumos. -->
-    <ul class="quotes" aria-label="Trechos de avaliações">
-      <li class="q rv">
-        <blockquote><p>“Atendimento humanizado e atencioso do começo ao fim, inclusive no pós-venda.”</p></blockquote>
-        <p class="q__by">Cliente, avaliação no Google</p>
-      </li>
-      <li class="q rv" style="--d:1">
-        <blockquote><p>“Equipe capacitada, pontual e responsável. Equipamentos de qualidade e preço justo.”</p></blockquote>
-        <p class="q__by">Cliente, avaliação no Google</p>
-      </li>
-      <li class="q rv" style="--d:2">
-        <blockquote><p>“A melhor loja de piscinas de luxo de Uberaba e região.”</p></blockquote>
-        <p class="q__by">Cliente, avaliação no Google</p>
-      </li>
-    </ul>
-    <p class="proof__note">Trechos que resumem as avaliações de clientes da Pool House no Google. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Ver avaliações no Google</a></p>
+      <span class="stars"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
+    </div>
+    <div class="proof__body">
+      <h2 class="h-section proof__title" id="avaliacoes-titulo">Avaliações no Google</h2>
+      <p class="proof__text rv" style="--d:1">A Pool House tem nota <strong>5,0 no Google</strong>, e uma cliente chamou a loja de <strong>a melhor loja de piscinas de luxo de Uberaba e região</strong>.</p>
+      <div class="proof__actions rv" style="--d:2">
+        <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=Pool%20House%2C%20Av.%20Cap.%20Manoel%20Prata%2C%201009%20-%20S%C3%A3o%20Benedito%2C%20Uberaba%20-%20MG%2C%2038022-120" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+        <a class="proof__link" href="#orcamento">Pedir meu orçamento</a>
+      </div>
+      <ul class="proof__list rv" style="--d:3">
+        <li><strong>Atendimento humanizado</strong> do orçamento ao pós-venda</li>
+        <li><strong>Equipe capacitada</strong>, pontual e responsável</li>
+        <li><strong>Em Uberaba</strong>, no São Benedito, de segunda a sábado</li>
+      </ul>
+    </div>
+    <!-- TROCAR: se quiser, use trechos literais das avaliações do Google nestes cartões. -->
+    <div class="reviews" data-marquee>
+      <ul class="reviews__track" aria-label="O que os clientes elogiam">
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Atendimento humanizado</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Atencioso do primeiro contato ao pós-venda, como os clientes contam nas avaliações.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pontualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Horários e prazos combinados são cumpridos, um dos pontos mais citados.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Responsabilidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Compromisso com o que foi combinado, do orçamento à entrega da piscina.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipe capacitada</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Profissionais que entendem de piscina, SPA, automação e manutenção.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipamentos de qualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Produtos e equipamentos de qualidade, vendidos e instalados pela loja.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pós-venda</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Depois da entrega, a Pool House continua por perto para o que a piscina precisar.</p>
+        </li>
+        <li class="rcard">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Preço justo</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Valor justo pelo padrão do serviço, segundo quem já contratou.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Atendimento humanizado</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Atencioso do primeiro contato ao pós-venda, como os clientes contam nas avaliações.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pontualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Horários e prazos combinados são cumpridos, um dos pontos mais citados.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Responsabilidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Compromisso com o que foi combinado, do orçamento à entrega da piscina.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipe capacitada</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Profissionais que entendem de piscina, SPA, automação e manutenção.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipamentos de qualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Produtos e equipamentos de qualidade, vendidos e instalados pela loja.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pós-venda</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Depois da entrega, a Pool House continua por perto para o que a piscina precisar.</p>
+        </li>
+        <li class="rcard" aria-hidden="true">
+          <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Preço justo</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
+          <p>Valor justo pelo padrão do serviço, segundo quem já contratou.</p>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="gallery light" id="galeria" aria-labelledby="galeria-titulo">
@@ -1016,7 +1087,7 @@ a.row--wa:hover { background: var(--accent-hover); }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // títulos: cada palavra entra separada
-  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .faq__head, .faq__q, .proof__title, .q p, .step h3').forEach(function (el) {
+  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .faq__head, .faq__q, .proof__title, .step h3').forEach(function (el) {
     var n = 0, walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
@@ -1114,6 +1185,10 @@ a.row--wa:hover { background: var(--accent-hover); }
   if (bar && heroLogo && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { bar.classList.toggle('is-solid', !es[0].isIntersecting); }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroLogo);
   }
+
+  // fileira de elogios: anda sozinha só quando está na tela
+  var mq = d.querySelector('[data-marquee]');
+  if (mq && !reduce && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { mq.classList.toggle('is-live', es[0].isIntersecting); }).observe(mq);
 
   // destaca no menu a seção que está na tela
   if ('IntersectionObserver' in window) {
