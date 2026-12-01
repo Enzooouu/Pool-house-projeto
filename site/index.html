@@ -266,7 +266,7 @@ address { font-style: normal; }
    cantos concêntricos: cápsula 30px = botão 22px + 8px de folga */
 .bar {
   position: sticky; top: 10px; z-index: 40;
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
   height: 60px;
   margin: 10px var(--gutter) 0;
   padding: 8px 8px 8px 18px;
@@ -278,8 +278,8 @@ address { font-style: normal; }
   background: var(--surface);
   box-shadow: 0 10px 30px rgba(3, 12, 24, .22); /* taste-skill-ignore: barra fixa que flutua sobre a página */
 }
-.bar__brand { display: block; border-radius: 8px; }
-.bar__brand img { width: 74px; height: auto; }
+.bar__brand { display: block; justify-self: start; border-radius: 8px; }
+.bar__brand img { width: 74px; max-width: none; height: auto; }
 .bar__nav { display: none; }
 .bar__nav a {
   display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 22px;
@@ -290,10 +290,10 @@ address { font-style: normal; }
 .bar__nav a.is-current { color: var(--ink); background: var(--surface-2); }
 .bar.is-solid .menu summary { background: var(--surface-2); }
 .menu__panel a.is-current { background: #22446A; }
-.bar__cta { display: none; justify-self: end; }
-.menu { justify-self: end; }
+.bar__cta { display: none; justify-self: end; grid-column: 3; }
+.menu { justify-self: end; grid-column: 3; }
 .menu { position: relative; }
-@media (min-width: 768px) and (max-width: 1099px) { .bar__nav a { padding: 0 10px; font-size: var(--step-small); } }
+@media (min-width: 768px) and (max-width: 1099px) { .bar { grid-template-columns: auto 1fr auto; } .bar__nav a { padding: 0 10px; font-size: var(--step-small); } }
 .menu summary {
   list-style: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 10px;
@@ -329,7 +329,9 @@ address { font-style: normal; }
 .menu__panel .btn:hover { background: var(--accent-hover); }
 
 /* ---------- topo: título grande, texto de apoio e faixa de fotos que anda ---------- */
-.hero { display: grid; grid-template-rows: auto minmax(260px, 1fr); gap: clamp(24px, 4vh, 44px); min-height: calc(100svh - 70px); padding: clamp(24px, 4vh, 48px) 0 0; }
+.hero { display: grid; grid-template-rows: 1fr minmax(240px, 44vh) 10px; gap: 0; min-height: calc(100svh - 70px); padding: 0; }
+.hero__copy { align-self: center; padding-block: clamp(24px, 5vh, 64px) !important; }
+.hero::after { content: ""; background: var(--blue); }
 .hero__copy { display: grid; gap: 20px; justify-items: center; text-align: center; padding-inline: var(--gutter); }
 .hero__title {
   font-size: min(clamp(2.75rem, 1.4rem + 5.6vw, 6rem), 10.5vh); font-weight: 400; line-height: 1;
@@ -434,15 +436,10 @@ address { font-style: normal; }
 .gallery { padding: var(--section) var(--gutter); }
 .gallery__head { display: grid; gap: 14px; margin-bottom: 40px; }
 .gallery__head p { color: var(--field-muted); max-width: 46ch; }
-.gallery__grid { display: grid; gap: 40px; }
-.g img { width: 100%; border-radius: var(--r-media); background: var(--silver); }
-.g figcaption { margin-top: 10px; font-size: var(--step-small); color: var(--field-muted); }
-.g1 { width: 78%; }
-.g2 { width: 90%; justify-self: end; }
-.g3 { width: 100%; }
-.g4 { width: 70%; }
-.g5 { width: 84%; justify-self: end; }
-.g6 { width: 100%; }
+.gallery__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
+.g { margin: 0; }
+.g img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-media); background: var(--silver); }
+.g figcaption { margin-top: 8px; font-size: var(--step-small); color: var(--field-muted); }
 
 /* ---------- como funciona + orçamento ---------- */
 .quote { padding: var(--section) var(--gutter); display: grid; gap: clamp(56px, 7vw, 96px); }
@@ -456,21 +453,21 @@ address { font-style: normal; }
   --btn-h: 60px;
   background: var(--silver); color: var(--field-ink);
   border-radius: calc(var(--btn-h) / 2 + var(--pad));
-  padding: clamp(28px, 4vw, 48px) clamp(18px, 4vw, 48px) var(--pad);
-  display: grid; gap: 28px;
+  padding: clamp(24px, 3vw, 40px) clamp(18px, 3vw, 40px) var(--pad);
+  display: grid; gap: 22px;
 }
 .quote__intro { display: grid; gap: 12px; }
 .quote__intro .h-section { max-width: 12ch; }
 .quote__intro p { max-width: 34ch; }
-.quote__opts { display: grid; gap: 26px; }
+.quote__opts { display: grid; gap: 18px; }
 .chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips legend { font-size: var(--step-small); font-weight: 600; margin-bottom: 10px; padding: 0; }
+.chips legend { font-size: var(--step-small); font-weight: 600; margin-bottom: 8px; padding: 0; }
 .chips legend em, .field em { font-style: normal; font-weight: 400; color: var(--field-muted); }
 .chips label { position: relative; }
 .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .chips span {
-  display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; align-items: center;
-  padding: 0 18px; border-radius: 22px; background: var(--silver-2); cursor: pointer;
+  display: inline-flex; align-items: baseline; gap: 6px; min-height: 42px; align-items: center;
+  padding: 0 16px; border-radius: 22px; background: var(--silver-2); cursor: pointer;
   font-weight: 500; transition: background-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
 }
 .chips span:hover { background: #F1F4F7; }
@@ -484,7 +481,7 @@ address { font-style: normal; }
 .field input, .field textarea {
   font: 400 var(--step-body)/1.4 var(--font); color: var(--field-ink);
   background: var(--silver-2); border: 2px solid transparent; border-radius: var(--r-in);
-  padding: 12px 14px; min-height: 50px; width: 100%; resize: vertical;
+  padding: 10px 14px; min-height: 46px; width: 100%; resize: vertical;
   transition: border-color .2s var(--ease), background-color .2s var(--ease);
 }
 .field input::placeholder, .field textarea::placeholder { color: #5D6E82; }
@@ -547,20 +544,27 @@ html:not(.js) .where__hours span { color: var(--ink); }
 .map__frame iframe { width: 100%; height: 100%; border: 0; }
 
 /* ---------- rodapé ---------- */
-.foot {
-  background: var(--bg-deep); color: var(--ink);
-  padding: 56px var(--gutter) calc(96px + env(safe-area-inset-bottom));
-  display: grid; gap: 40px;
+.foot { background: var(--bg-deep); color: var(--ink); padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 48px; }
+.foot__cta {
+  margin-top: 56px; background: var(--blue); border-radius: calc(var(--btn-h) / 2 + 16px);
+  padding: 32px 24px 16px; display: grid; gap: 14px; justify-items: start;
 }
-.foot__logo { width: 220px; height: auto; }
-.foot__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; font-size: var(--step-small); line-height: 1.5; }
+.foot__cta-title { font-size: var(--step-sub); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; max-width: 18ch; }
+.foot__cta-text { color: #DCE8F7; max-width: 44ch; }
+.foot__cta .btn { margin-top: 10px; width: 100%; background: var(--ink); color: var(--field-ink); }
+.foot__cta .btn:hover { background: var(--white); }
+.foot__main { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; font-size: var(--step-small); line-height: 1.55; }
+.foot__brand { grid-column: 1 / -1; display: grid; gap: 14px; }
+.foot__brand p { color: var(--muted); max-width: 34ch; font-size: var(--step-body); }
+.foot__logo { width: 150px; height: auto; }
 .foot__label { font-weight: 600; margin-bottom: 8px; color: var(--ink); }
-.foot__cols address, .foot__cols p:not(.foot__label), .foot__cols li { color: var(--muted); }
-.foot__cols a { text-decoration: none; color: var(--muted); }
-.foot__cols a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.foot__col address, .foot__col p:not(.foot__label), .foot__col li { color: var(--muted); }
+.foot__col a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
+.foot__col a:hover { color: var(--ink); }
 .foot__nav a { display: inline-block; padding: 3px 0; }
-.foot__legal { font-size: var(--step-small); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.foot__top { margin-left: auto; color: var(--ink); font-weight: 600; text-underline-offset: 3px; padding: 10px 0; }
+.foot__legal { font-size: var(--step-small); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 20px; border-top: 1px solid rgba(169, 187, 205, .14); } /* taste-skill-ignore: divisória do rodapé */
+.foot__top { margin-left: auto; color: var(--ink); font-weight: 600; text-decoration: none; padding: 10px 0; }
+.foot__top:hover { color: var(--accent); }
 
 /* ---------- foto ampliada ---------- */
 .g img { cursor: zoom-in; }
@@ -614,7 +618,7 @@ html:not(.js) .where__hours span { color: var(--ink); }
 @media (min-width: 768px) {
   :root { --bar-h: 70px; }
   .bar__brand img { width: 84px; }
-  .bar__nav { display: flex; justify-self: center; gap: 2px; }
+  .bar__nav { display: flex; justify-self: center; gap: 2px; grid-column: 2; }
   .bar__cta { display: inline-flex; }
   .menu { display: none; }
 
@@ -638,28 +642,25 @@ html:not(.js) .where__hours span { color: var(--ink); }
   .gallery__head { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; }
   .gallery__head .h-section { grid-column: 1 / 7; }
   .gallery__head p { grid-column: 8 / 13; }
-  .gallery__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 0; }
-  .g { width: auto; justify-self: stretch; }
-  .g1 { grid-column: 1 / 6; grid-row: 1; }
-  .g2 { grid-column: 7 / 13; grid-row: 1; margin-top: 16vh; }
-  .g3 { grid-column: 6 / 12; grid-row: 2; margin-top: 8vh; }
-  .g4 { grid-column: 2 / 5; grid-row: 2; margin-top: 20vh; }
-  .g5 { grid-column: 8 / 13; grid-row: 3; margin-top: 8vh; }
-  .g6 { grid-column: 1 / 7; grid-row: 3; margin-top: 20vh; }
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+  .g img { aspect-ratio: 4 / 3.4; }
+  .g2, .g5 { transform: translateY(40px); }
+  .gallery { padding-bottom: calc(var(--section) + 40px); }
 
   .field--wide { grid-column: 1 / -1; }
   .steps { grid-template-columns: repeat(4, 1fr); }
-  .quote__fields { grid-template-columns: 1fr 1fr; }
+  .quote__fields { grid-template-columns: 1fr 1fr; gap: 12px; }
 
   .faq { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
   .faq__intro { grid-column: 1 / 5; position: sticky; top: calc(var(--bar-h) + 24px); }
   .acc { grid-column: 6 / 13; }
 
 
-  .foot { grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 48px; padding-bottom: 48px; }
-  .foot__logo { grid-column: 1 / 4; width: 240px; }
-  .foot__cols { grid-column: 5 / 13; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
-  .foot__legal { grid-column: 1 / 13; }
+  .foot__cta { grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; padding: 40px 16px 16px 44px; border-radius: calc(var(--btn-h) / 2 + 16px); }
+  .foot__cta-title, .foot__cta-text { grid-column: 1; }
+  .foot__cta .btn { grid-column: 2; grid-row: 1 / span 2; width: auto; margin: 0 24px 24px 0; }
+  .foot__main { grid-template-columns: 2fr 1fr 1.3fr 1fr 1fr; column-gap: 32px; }
+  .foot__brand { grid-column: auto; }
 
   .wa-float { width: auto; padding: 0 22px 0 18px; }
   .wa-float span { display: inline; }
@@ -671,7 +672,9 @@ html:not(.js) .where__hours span { color: var(--ink); }
 
   .quote__card { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
   .quote__intro { grid-column: 1 / 5; grid-row: 1; }
-  .quote__side { grid-column: 1 / 5; grid-row: 2; position: sticky; top: calc(var(--bar-h) + 16px); }
+  .quote__intro .h-section { font-size: clamp(2rem, 1rem + 2.4vw, 3.25rem); }
+  .quote { padding-block: calc(var(--section) * .8); }
+  .quote__side { grid-column: 1 / 5; grid-row: 2; align-self: end; }
   .quote__opts { grid-column: 6 / 13; grid-row: 1 / span 2; }
   .where { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
   .where__info { grid-column: 1 / 6; }
@@ -969,7 +972,7 @@ html:not(.js) .where__hours span { color: var(--ink); }
         <div class="quote__fields">
           <label class="field"><span>Seu nome <em>(opcional)</em></span><input id="q-nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Ana" form="q-nada"></label>
           <label class="field"><span>Bairro ou cidade <em>(opcional)</em></span><input id="q-bairro" type="text" autocomplete="address-level3" maxlength="60" placeholder="Ex.: Mercês, Uberaba" form="q-nada"></label>
-          <label class="field field--wide"><span>Algo mais que a gente deva saber? <em>(opcional)</em></span><textarea id="q-info" rows="2" maxlength="300" placeholder="Ex.: prefiro visita de manhã" form="q-nada"></textarea></label>
+          <label class="field field--wide"><span>Algo mais que a gente deva saber? <em>(opcional)</em></span><textarea id="q-info" rows="1" maxlength="300" placeholder="Ex.: prefiro visita de manhã" form="q-nada"></textarea></label>
         </div>
       </div>
       <div class="quote__side">
@@ -1060,33 +1063,45 @@ html:not(.js) .where__hours span { color: var(--ink); }
 </main>
 
 <footer class="foot">
-  <img class="foot__logo" src="img/logo-pool-house-320.webp" srcset="img/logo-pool-house-320.webp 320w, img/logo-pool-house-560.webp 560w" sizes="240px" width="320" height="206" loading="lazy" decoding="async" alt="Pool House">
-  <div class="foot__cols">
-    <div>
-      <p class="foot__label">Endereço</p>
-      <address>Av. Cap. Manoel Prata, 1009 - São Benedito, Uberaba - MG, <span class="nw">38022-120</span></address>
+  <div class="foot__cta">
+    <p class="foot__cta-title">Vamos conversar sobre a sua piscina?</p>
+    <p class="foot__cta-text">Conte o que você precisa e a equipe da Pool House responde pelo WhatsApp.</p>
+    <a class="btn btn--primary" href="https://wa.me/5534991810005?text=Ol%C3%A1%2C%20Pool%20House!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+  <div class="foot__main">
+    <div class="foot__brand">
+      <img class="foot__logo" src="img/logo-pool-house-320.webp" srcset="img/logo-pool-house-320.webp 320w, img/logo-pool-house-560.webp 560w" sizes="180px" width="320" height="206" loading="lazy" decoding="async" alt="Pool House">
+      <p>Piscinas e SPA de alto padrão, automação, manutenção e assistência técnica em Uberaba e região.</p>
     </div>
-    <div>
-      <p class="foot__label">WhatsApp</p>
+    <div class="foot__col">
+      <p class="foot__label">Contato</p>
       <p><a href="https://wa.me/5534991810005" target="_blank" rel="noopener">(34) 99181-0005</a></p>
       <p><a href="tel:+5534991810005">Ligar</a></p>
     </div>
-    <div>
+    <div class="foot__col">
+      <p class="foot__label">Endereço</p>
+      <address>Av. Cap. Manoel Prata, 1009 - São Benedito, Uberaba - MG, <span class="nw">38022-120</span></address>
+    </div>
+    <div class="foot__col">
       <p class="foot__label">Horário</p>
       <p>Seg a sex, 8h às 18h<br>Sábado, 8h às 12h<br>Domingo, fechado</p>
     </div>
-    <div>
+    <nav class="foot__col" aria-label="Rodapé">
       <p class="foot__label">Navegação</p>
       <ul class="foot__nav">
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#avaliacoes">Avaliações</a></li>
         <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
         <li><a href="#onde-estamos">Onde estamos</a></li>
       </ul>
-    </div>
+    </nav>
   </div>
-  <p class="foot__legal"><span>© 2026 Pool House</span><span>Imagens ilustrativas</span><a class="foot__top" href="#topo">Voltar ao topo</a></p>
+  <p class="foot__legal"><span>© 2026 Pool House · Uberaba - MG</span><span>Imagens ilustrativas</span><a class="foot__top" href="#topo">Voltar ao topo ↑</a></p>
 </footer>
 
 <dialog class="lb" aria-label="Foto ampliada">
