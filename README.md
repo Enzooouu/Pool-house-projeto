@@ -82,7 +82,7 @@ Relatórios completos em `relatorios/`. A configuração de cache está pronta p
 - Trocar as fotos ilustrativas pelas fotos das obras.
 - Substituir os três trechos de avaliação por frases literais das avaliações do Google.
 - Pedir ao cliente o arquivo vetorial da logo (a atual foi recortada de um print e aparece no topo, no rodapé e na imagem de compartilhamento).
-- Trocar o domínio `pool-house-previa.pages.dev` em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`
+- Trocar o domínio `pool-house-previa.cqua-rime--rojeto.workers.dev` em `index.html`, `sitemap.xml`, `robots.txt` e `llms.txt`
   quando houver domínio próprio.
 
 ## Prévia em arquivo único

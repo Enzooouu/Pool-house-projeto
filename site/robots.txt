@@ -30,4 +30,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://pool-house-previa.pages.dev/sitemap.xml
+Sitemap: https://pool-house-previa.cqua-rime--rojeto.workers.dev/sitemap.xml
