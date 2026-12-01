@@ -30,4 +30,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://poolhouse-previa.netlify.app/sitemap.xml
+Sitemap: https://pool-house-previa.pages.dev/sitemap.xml

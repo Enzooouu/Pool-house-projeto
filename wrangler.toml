@@ -1,0 +1,4 @@
+# Cloudflare Pages: publica a pasta site/ no projeto pool-house-previa
+name = "pool-house-previa"
+pages_build_output_dir = "site"
+compatibility_date = "2026-11-01"

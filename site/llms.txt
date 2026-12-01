@@ -27,4 +27,4 @@ Pelo WhatsApp (34) 99181-0005, contando o que precisa e, se possível, enviando 
 
 ## Páginas
 
-- [Site da Pool House](https://poolhouse-previa.netlify.app/): serviços, avaliações, galeria, perguntas frequentes e localização.
+- [Site da Pool House](https://pool-house-previa.pages.dev/): serviços, avaliações, galeria, perguntas frequentes e localização.
