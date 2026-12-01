@@ -33,7 +33,7 @@ Para trocar, mantenha os nomes dos arquivos em `site/img/` (cada imagem tem dois
 | Serviço: Manutenção | `servico-manutencao-700.webp`, `servico-manutencao-1200.webp` | 4:3 |
 | Galeria 1 a 6 | `galeria-01-600.webp` … `galeria-06-1200.webp` | 4:5, 5:4, 3:2, 4:5, 1:1, 3:2 |
 
-Depois de trocar, atualize no `index.html` o `alt` e a legenda (`figcaption`) de cada foto,
+Os pontos a trocar estão marcados com `TROCAR` no `index.html`. Depois de trocar, atualize no `index.html` o `alt` e a legenda (`figcaption`) de cada foto,
 retire "(imagem ilustrativa)" dos textos alternativos e o aviso "Imagens ilustrativas" da galeria e do rodapé.
 
 Para converter fotos em WebP leve (exemplo com Python/Pillow):
