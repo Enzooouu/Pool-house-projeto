@@ -491,13 +491,28 @@ address { font-style: normal; }
 .quote__hint { font-size: var(--step-small); color: var(--field-muted); padding-inline: 12px; }
 
 /* ---------- dúvidas ---------- */
-.faq { padding: var(--section) var(--gutter); }
-.faq__list { display: grid; gap: 52px; }
-.faq__row { display: grid; gap: 12px; }
-.faq__head, .faq__q { font-size: var(--step-sub); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
-.faq__head { color: #5B6F86; font-weight: 600; }
-.faq__a { line-height: 1.55; max-width: 42ch; text-wrap: pretty; }
-.faq__a a { font-weight: 600; text-underline-offset: 3px; }
+.faq { padding: var(--section) var(--gutter); display: grid; gap: 32px; }
+.faq__intro { display: grid; gap: 14px; align-content: start; }
+.faq__intro p { color: var(--field-muted); max-width: 36ch; }
+.faq__intro a { color: var(--field-ink); font-weight: 600; text-underline-offset: 3px; }
+/* sanfona: cantos concêntricos — item 28px = ícone 16px + 12px */
+.acc { display: grid; gap: 10px; }
+.acc__item { background: var(--white); border-radius: var(--r-out); transition: background-color .2s var(--ease); }
+.acc__item[open] { background: var(--white); }
+.acc__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 12px 12px 22px; border-radius: var(--r-out); }
+.acc__item summary::-webkit-details-marker { display: none; }
+.acc__item summary:hover .acc__icon { background: var(--silver); }
+.acc__item summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.acc__q { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.3; }
+.acc__icon { flex: none; position: relative; width: 40px; height: 40px; border-radius: var(--r-in); background: var(--field); transition: background-color .2s var(--ease), transform .3s var(--ease); }
+.acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background: var(--field-ink); transition: transform .3s var(--ease); }
+.acc__icon::after { transform: rotate(90deg); }
+.acc__item[open] .acc__icon::after { transform: rotate(0deg); }
+.acc__a { padding: 0 22px 22px; }
+.acc__a p { color: var(--field-muted); line-height: 1.6; max-width: 62ch; }
+.acc__a a { color: var(--field-ink); font-weight: 600; text-underline-offset: 3px; }
+.acc__item[open] .acc__a { animation: accIn .35s var(--ease); }
+@keyframes accIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- onde estamos ---------- */
 .where { padding: var(--section) 0; }
@@ -647,10 +662,9 @@ a.row--wa:hover { background: var(--accent-hover); }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .quote__fields { grid-template-columns: 1fr 1fr; }
 
-  .faq__list { gap: 72px; }
-  .faq__row { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: baseline; }
-  .faq__head, .faq__q { grid-column: 1 / 7; }
-  .faq__a { grid-column: 8 / 13; }
+  .faq { grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: start; }
+  .faq__intro { grid-column: 1 / 5; position: sticky; top: calc(var(--bar-h) + 24px); }
+  .acc { grid-column: 6 / 13; }
 
   .row { min-height: 112px; }
   .map__frame { aspect-ratio: 16 / 9; }
@@ -988,32 +1002,35 @@ a.row--wa:hover { background: var(--accent-hover); }
   </section>
 
   <section class="faq light" id="duvidas" aria-labelledby="duvidas-titulo">
-    <div class="faq__list">
-      <div class="faq__row"><h2 class="faq__head rv" id="duvidas-titulo">Perguntas frequentes</h2></div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Qual é o prazo de um serviço?</h3>
-        <p class="faq__a">Depende do que você precisa: uma assistência técnica é bem diferente de uma piscina ou de um SPA. No orçamento, a equipe da Pool House informa o prazo de cada etapa. A pontualidade é um dos pontos mais elogiados pelos clientes.</p>
-      </div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Vocês atendem quais cidades?</h3>
-        <p class="faq__a">A Pool House atende Uberaba e região. Se você está em outra cidade próxima, chame no WhatsApp <a href="https://wa.me/5534991810005" target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a> para confirmar o atendimento no seu endereço.</p>
-      </div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Quais serviços a Pool House faz?</h3>
-        <p class="faq__a">Piscinas e SPA, automação de piscinas, manutenção e assistência técnica. Na loja, em Uberaba, você também encontra equipamentos de qualidade para a sua piscina.</p>
-      </div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Como peço um orçamento?</h3>
-        <p class="faq__a">Pelo WhatsApp <a href="https://wa.me/5534991810005" target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a>: conte o que você precisa e, se puder, envie fotos e medidas da área ou da piscina. Se preferir, visite a loja na Av. Cap. Manoel Prata, 1009 - São Benedito, Uberaba - MG, <span class="nw">38022-120</span>.</p>
-      </div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Qual é o horário da loja?</h3>
-        <p class="faq__a">De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Aos domingos a loja fica fechada.</p>
-      </div>
-      <div class="faq__row rv">
-        <h3 class="faq__q">Vocês cuidam da piscina depois da obra?</h3>
-        <p class="faq__a">Sim. A Pool House faz manutenção e assistência técnica, e o pós-venda é um dos pontos que os clientes mais destacam nas avaliações.</p>
-      </div>
+    <div class="faq__intro">
+      <h2 class="h-section" id="duvidas-titulo">Perguntas frequentes</h2>
+      <p class="rv" style="--d:1">Prazo, cidades atendidas, serviços e como pedir orçamento. Não achou sua dúvida? Pergunte no <a href="https://wa.me/5534991810005" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+    <div class="acc rv" style="--d:2">
+        <details class="acc__item" name="duvidas" open>
+          <summary><h3 class="acc__q">Qual é o prazo de um serviço?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>Depende do que você precisa: uma assistência técnica é bem diferente de uma piscina ou de um SPA. No orçamento, a equipe da Pool House informa o prazo de cada etapa. A pontualidade é um dos pontos mais elogiados pelos clientes.</p></div>
+        </details>
+        <details class="acc__item" name="duvidas">
+          <summary><h3 class="acc__q">Vocês atendem quais cidades?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>A Pool House atende Uberaba e região. Se você está em outra cidade próxima, chame no WhatsApp <a href="https://wa.me/5534991810005" target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a> para confirmar o atendimento no seu endereço.</p></div>
+        </details>
+        <details class="acc__item" name="duvidas">
+          <summary><h3 class="acc__q">Quais serviços a Pool House faz?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>Piscinas e SPA, automação de piscinas, manutenção e assistência técnica. Na loja, em Uberaba, você também encontra equipamentos de qualidade para a sua piscina.</p></div>
+        </details>
+        <details class="acc__item" name="duvidas">
+          <summary><h3 class="acc__q">Como peço um orçamento?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>Pelo WhatsApp <a href="https://wa.me/5534991810005" target="_blank" rel="noopener"><span class="nw">(34) 99181-0005</span></a>: conte o que você precisa e, se puder, envie fotos e medidas da área ou da piscina. Se preferir, visite a loja na Av. Cap. Manoel Prata, 1009 - São Benedito, Uberaba - MG, <span class="nw">38022-120</span>.</p></div>
+        </details>
+        <details class="acc__item" name="duvidas">
+          <summary><h3 class="acc__q">Qual é o horário da loja?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>De segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 12h. Aos domingos a loja fica fechada.</p></div>
+        </details>
+        <details class="acc__item" name="duvidas">
+          <summary><h3 class="acc__q">Vocês cuidam da piscina depois da obra?</h3><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__a"><p>Sim. A Pool House faz manutenção e assistência técnica, e o pós-venda é um dos pontos que os clientes mais destacam nas avaliações.</p></div>
+        </details>
     </div>
   </section>
 
@@ -1103,7 +1120,7 @@ a.row--wa:hover { background: var(--accent-hover); }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // títulos: cada palavra entra separada
-  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .faq__head, .faq__q, .proof__title, .step h3').forEach(function (el) {
+  if (!reduce) d.querySelectorAll('.hero__title, .hero__lead, .h-section, .proof__title, .step h3').forEach(function (el) {
     var n = 0, walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
