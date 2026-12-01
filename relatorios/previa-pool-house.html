@@ -395,7 +395,7 @@ address { font-style: normal; }
 .proof { padding: var(--section) 0; display: grid; gap: 40px; overflow: clip; }
 .proof__score, .proof__body { padding-inline: var(--gutter); }
 .proof__score { display: grid; justify-items: start; align-content: start; gap: 22px; }
-.proof__num { display: block; font-size: clamp(6.5rem, 3rem + 14vw, 13rem); font-weight: 400; line-height: .8; letter-spacing: -0.05em; }
+.proof__num { display: block; font-size: clamp(6.5rem, 3rem + 13vw, 12rem); font-weight: 500; line-height: .85; letter-spacing: -0.015em; font-variation-settings: "opsz" 96; font-feature-settings: "lnum", "tnum"; }
 .proof__score .stars { gap: 10px; }
 .proof__score .stars svg { width: clamp(30px, 3vw, 44px); height: clamp(30px, 3vw, 44px); }
 .proof__body { display: grid; gap: 26px; align-content: start; }
@@ -414,13 +414,15 @@ address { font-style: normal; }
 .reviews.is-live .reviews__track { animation: marquee 60s linear infinite; }
 .reviews:hover .reviews__track, .reviews:focus-within .reviews__track { animation-play-state: paused; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
-.rcard { width: min(82vw, 380px); flex: none; background: var(--white); color: var(--field-ink); border-radius: var(--r-out); padding: 22px 22px 26px; display: grid; gap: 14px; align-content: start; }
+.rcard { width: min(84vw, 400px); min-height: clamp(260px, 32vh, 320px); flex: none; background: var(--white); color: var(--field-ink); border-radius: var(--r-out); padding: 28px 26px 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; align-content: stretch; }
 .rcard__head { display: flex; align-items: center; gap: 14px; }
 .rcard__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--field); color: var(--blue); }
 .rcard__icon svg { width: 18px; height: 18px; }
 .rcard h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
 .rcard__tag { font-size: var(--step-small); color: var(--field-muted); }
-.rcard > p { color: var(--field-muted); line-height: 1.55; }
+.rcard > p { color: var(--field-ink); font-size: 1.1875rem; line-height: 1.45; letter-spacing: -0.01em; align-self: start; }
+.rcard__stars { display: flex; gap: 4px; color: #F5B301; }
+.rcard__stars svg { width: 18px; height: 18px; }
 
 /* ---------- galeria ---------- */
 .gallery { padding: var(--section) var(--gutter); }
@@ -819,58 +821,72 @@ a.row--wa:hover { background: var(--accent-hover); }
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Atendimento humanizado</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Atencioso do primeiro contato ao pós-venda, como os clientes contam nas avaliações.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pontualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Horários e prazos combinados são cumpridos, um dos pontos mais citados.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Responsabilidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Compromisso com o que foi combinado, do orçamento à entrega da piscina.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipe capacitada</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Profissionais que entendem de piscina, SPA, automação e manutenção.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipamentos de qualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Produtos e equipamentos de qualidade, vendidos e instalados pela loja.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pós-venda</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Depois da entrega, a Pool House continua por perto para o que a piscina precisar.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Preço justo</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Valor justo pelo padrão do serviço, segundo quem já contratou.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Atendimento humanizado</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Atencioso do primeiro contato ao pós-venda, como os clientes contam nas avaliações.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pontualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Horários e prazos combinados são cumpridos, um dos pontos mais citados.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Responsabilidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Compromisso com o que foi combinado, do orçamento à entrega da piscina.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipe capacitada</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Profissionais que entendem de piscina, SPA, automação e manutenção.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Equipamentos de qualidade</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Produtos e equipamentos de qualidade, vendidos e instalados pela loja.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Pós-venda</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Depois da entrega, a Pool House continua por perto para o que a piscina precisar.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
         <li class="rcard" aria-hidden="true">
           <div class="rcard__head"><span class="rcard__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span><div><h3>Preço justo</h3><p class="rcard__tag">Elogio frequente nas avaliações</p></div></div>
           <p>Valor justo pelo padrão do serviço, segundo quem já contratou.</p>
+          <span class="rcard__stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg><svg viewBox="0 0 20 20"><use href="#i-star"/></svg></span>
         </li>
       </ul>
     </div>
